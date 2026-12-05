@@ -960,10 +960,10 @@ function v10Cycles(records=latestRecords()){
  function root(o){let p=o,seen=new Set();while(p.parentId&&!seen.has(v10Root(p))){seen.add(v10Root(p));const prev=parent(p);if(!prev||!v91Comparable(prev,p))break;p=prev;}return v10Root(p);}
  const groups=new Map();for(const o of all){const k=root(o);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(o);}
  const selected=new Set(records.map(o=>o.id));return [...groups.values()].filter(g=>g.some(o=>selected.has(o.id))).map(g=>{
-  const childRoots=new Set(g.map(parent).filter(p=>p&&g.some(o=>v10Root(o)===v10Root(p))).map(v10Root));const ends=g.filter(o=>!childRoots.has(v10Root(o)));const leaves=ends.length?ends:g;const bad=leaves.filter(o=>v10Quality(o).pending);return {records:g,leaves,pending:bad.length>0,open:bad};});
+  const groupRoots=new Set(g.map(v10Root));const childRoots=new Set(g.map(parent).filter(p=>p&&groupRoots.has(v10Root(p))).map(v10Root));const ends=g.filter(o=>!childRoots.has(v10Root(o)));const leaves=ends.length?ends:g;const bad=leaves.filter(o=>v10Quality(o).pending);return {records:g,leaves,pending:bad.length>0,open:bad};});
 }
 function v10Quality(o){const r=computed(o),q=v93Diagnosis(o,r);let valid=r.complete&&finite(r.estimate), pending=!valid||q.doseBad||q.cvBad||o.mode==='single'||r.irregular;return {r,q,valid,pending:!!pending};}
-function v10Pending(records=latestRecords()){return v10Cycles(records).flatMap(c=>c.open).filter(o=>records.some(x=>x.id===o.id));}
+function v10Pending(records=latestRecords()){const selected=new Set(records.map(o=>o.id));return v10Cycles(records).flatMap(c=>c.open).filter(o=>selected.has(o.id));}
 function v10Text(tag,cls,text){return v9El(tag,cls,text);}
 // A field home that reveals tasks, not administrative metadata.
 homeView=function(){fieldHome.replaceChildren();const intro=v10Text('div','field-intro v10-intro');intro.append(v10Text('h1','','Aferição de sólidos'),v10Text('p','','Dose e distribuição de fertilizantes'));fieldHome.append(intro);const resume=meaningfulDraft(),r=calc(d),done=r.rows.filter(x=>x.ok).length;
@@ -1361,7 +1361,7 @@ function recordName122(o){return [o.field||'Lote não informado',o.product,o.mac
 function comparable122(a,b){return v91Comparable(a,b)&&norm(a.batch||'')===norm(b.batch||'')&&norm(a.tractor||'')===norm(b.tractor||'');}
 // Comparisons must not silently treat different known product lots or tractor combinations as equivalent.
 const cmp122=v91Comparable;v91Comparable=function(a,b){return cmp122(a,b)&&norm(a.batch||'')===norm(b.batch||'')&&norm(a.tractor||'')===norm(b.tractor||'')&&(!a.plan?.basis||!b.plan?.basis||norm(a.plan.basis)===norm(b.plan.basis));};
-const qual122=v10Quality;v10Quality=function(o){const q=qual122(o);if(q.valid&&o.mode==='single')q.pending=true;return q;};
+// A modalidade isolada já permanece pendente pela avaliação base; não repetir a regra.
 // A single event must appear once per operation, even when revisions or retests reference its root.
 // History-specific notes are optional and never written to an active draft.
 const open122=open7;open7=function(o){open122(o);if(!o)return;const detail=v9Details('Evidências e observações deste teste',[]),ta=e122('textarea');ta.maxLength=2000;ta.placeholder='Ex.: conferência da balança, condição do produto ou intervenção observada';ta.value=X122.notes[o.id]||'';detail.append(ta,v9Button('Guardar observação',()=>{X122.notes[o.id]=ta.value.trim();const ok=put(KEY+'evidence122',X122.notes);toast(ok?'Observação guardada.':'Observação em memória; exporte um backup.');},'v9-link'));iaDialog.append(detail);};
