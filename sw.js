@@ -1,5 +1,5 @@
-const RELEASE="9dfb68c8b59cca3e";
-const HASHES={"index.html":"2b2356715fe14942b5e3f078cf5cc53b5c17df9738c051e020e41aa509c44b9c","app.webmanifest":"8ecc21f3c08e2e9f7904e6ceae68ede8d2b59deb06cfbd1ae844eb86d3a8c240","icone-192.png":"f320c4154a3cb805e5e4a3e5d34a83ea6cc957c5cdef80e5dbafb6649cec2465","icone-512.png":"c75c1117a11ef9a0c041b26c0d0bc3746bfe6b4438053d6c9bbb6ceaee97f0da","cadastro.protegido.json":"ae72d15674108c77019bdb9d948014fc7e66574cce800c3b95f38472bb52aa1b"};
+const RELEASE="27589c67c61f8f36";
+const HASHES={"index.html":"b0245d8937ee281b96185c1b757e831273ff78a1d3f23bf2265a200d29035fc8","app.webmanifest":"8ecc21f3c08e2e9f7904e6ceae68ede8d2b59deb06cfbd1ae844eb86d3a8c240","icone-192.png":"f320c4154a3cb805e5e4a3e5d34a83ea6cc957c5cdef80e5dbafb6649cec2465","icone-512.png":"c75c1117a11ef9a0c041b26c0d0bc3746bfe6b4438053d6c9bbb6ceaee97f0da","cadastro.protegido.json":"ae72d15674108c77019bdb9d948014fc7e66574cce800c3b95f38472bb52aa1b"};
 const PREFIX='schmidt-afericao:'+self.registration.scope+':';
 const CACHE=PREFIX+RELEASE;
 const absolute=path=>new URL(path,self.registration.scope).href;
@@ -16,4 +16,4 @@ self.addEventListener('fetch',event=>{
  const path=u.href.slice(self.registration.scope.length).split('?')[0];if(!Object.hasOwn(HASHES,path))return;
  event.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match(absolute(path))||fetch(r);})());
 });
-self.addEventListener('message',event=>{if(event.data?.type!=='afericao-atualizar')return;event.waitUntil((async()=>{try{const all=await self.clients.matchAll({type:'window',includeUncontrolled:true});const local=all.filter(c=>c.url.startsWith(self.registration.scope));if(local.some(c=>c.id!==event.source?.id)){event.ports[0]?.postMessage({status:'busy'});return;}await self.skipWaiting();}catch{event.ports[0]?.postMessage({status:'error'});}})());});
+self.addEventListener('message',event=>{if(event.data?.type==='afericao-controlar'){event.waitUntil(self.clients.claim());return;}if(event.data?.type!=='afericao-atualizar')return;event.waitUntil((async()=>{try{const all=await self.clients.matchAll({type:'window',includeUncontrolled:true});const local=all.filter(c=>c.url.startsWith(self.registration.scope));if(local.some(c=>c.id!==event.source?.id)){event.ports[0]?.postMessage({status:'busy'});return;}await self.skipWaiting();}catch{event.ports[0]?.postMessage({status:'error'});}})());});
