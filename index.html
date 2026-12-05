@@ -1117,21 +1117,45 @@ paintFlow();renderHistory();renderDashboard();
 // Importação inicial e revisão da base: a página nunca solicita os dados ao servidor.
 // Cadastro de equipe: ativação protegida, sem arquivos manuais.
 const baseInput=document.createElement('input');baseInput.type='file';baseInput.accept='.json,application/json';baseInput.hidden=true;document.body.append(baseInput);
-const baseTile=v9Tile('Cadastro agrícola',PLAN.length?'Atualizar cadastro ou importar arquivo':'Configurar cadastro da equipe',()=>{if(PLAN.length)baseInput.click();else{tab('home');homeView();}});
-v9ManageTitle.after(baseTile);
+const baseTile=v9Tile('Cadastro agrícola',PLAN.length?'Verificar atualizações do cadastro':'Configurar cadastro da equipe',()=>{if(PLAN.length)checkTeamBase(true);else{tab('home');homeView();}});
+if(!PLAN.length)v9ManageTitle.after(baseTile);const manualBaseTile=v9Tile('Importar cadastro','Alternativa para recuperação por arquivo',()=>baseInput.click());if(PLAN.length)v9ManageTitle.after(manualBaseTile);else baseTile.after(manualBaseTile);
 let activationBusy=false,activationMessage='';
-function installPrivateBase(next,ask=true){
+// Concilia versões oficiais da frota com edições feitas no dispositivo.
+function reconcileBaseFleet(next){
+ const old=new Map(privateBase.fleet.map(x=>[norm(x.prefixo),x]));
+ const fresh=new Map(next.fleet.map(x=>[norm(x.prefixo),{...x}]));
+ const fields=['tipo','modelo','fazenda','fonte','funcao'];
+ const value=(o,k)=>String(o?.[k]??'');
+ for(const local of fleet){
+  const k=norm(local.prefixo),before=old.get(k),official=fresh.get(k);
+  if(!before){if(!official||fields.some(f=>value(local,f)!==value(official,f)))fresh.set(k,{...local,prefixo:official?.prefixo||local.prefixo});continue;}
+  const edits=fields.filter(f=>value(local,f)!==value(before,f));
+  if(!edits.length)continue;
+  if(!official){fresh.set(k,{...local});continue;}
+  // Preservar apenas os campos efetivamente editados, não a versão oficial antiga.
+  const merged={...official};for(const field of edits)merged[field]=local[field];
+  fresh.set(k,merged);
+ }
+ return [...fresh.values()];
+}
+function installPrivateBase(next,ask=true,confirmed=false){
  next=validatePrivateBase(next);
  if(next.history.some(h=>{const o=normalized(h);return !calc(o).complete||!finite(computed(o).estimate);}))throw Error('O cadastro contém uma aferição histórica inválida.');
  if(privateBase.revision&&Core12.stable(privateBase)===Core12.stable(next)){toast('Cadastro já configurado.');return false;}
- if(get(KEY+'planUpdates11',[]).some(x=>!next.plan.some(r=>r.id===String(x.row)&&r.products.some(p=>p.name===x.product&&originalPlan.some(a=>a.id===r.id&&a.products.some(q=>q.name===p.name&&q.kg===p.kg))))))throw Error('Há revisões locais incompatíveis. Exporte o backup antes de atualizar o cadastro.');
- if((ask||privateBase.revision)&&!confirm(privateBase.revision?'Atualizar cadastro agrícola? As aferições já salvas serão mantidas.':'Configurar os lotes e equipamentos da equipe?'))return false;
+ const conflicting=get(KEY+'planUpdates11',[]).filter(x=>!next.plan.some(r=>r.id===String(x.row)&&r.products.some(p=>p.name===x.product&&(p.kg===n(x.kg)||originalPlan.some(a=>a.id===r.id&&a.products.some(q=>q.name===p.name&&q.kg===p.kg))))));
+ if(conflicting.length){const items=conflicting.slice(0,3).map(x=>(originalPlan.find(r=>r.id===String(x.row))?.lot||x.row)+' / '+x.product).join('; ');throw Error('Há '+conflicting.length+' revisão(ões) de dose em conflito: '+items+'. Confira o planejamento local antes de atualizar.');}
+ if(privateBase.revision&&meaningfulDraft())throw Error('Finalize ou salve a aferição em andamento antes de atualizar o cadastro.');
+ if(privateBase.revision&&next.revision<=privateBase.revision)throw Error('Cadastro antigo ou revisão repetida. A base atual foi preservada.');
+ if(!confirmed&&(ask||privateBase.revision)&&!confirm(privateBase.revision?'Atualizar cadastro agrícola? As aferições já salvas serão mantidas.':'Configurar os lotes e equipamentos da equipe?'))return false;
  gather();if(!put(KEY+'draft',normalized(d)))throw Error('Não foi possível preservar o rascunho.');
  const prior=backup12();if(!put(KEY+'beforeBaseImport',prior))throw Error('Não foi possível guardar a cópia de segurança. Exporte um backup.');
- const previousRaw=localStorage.getItem(LOCAL_BASE_KEY);try{
+ const previousRaw=localStorage.getItem(LOCAL_BASE_KEY),previousFleet=localStorage.getItem(KEY+'fleet5');
+ if(previousRaw&&!baseLoadError&&Core12.stable(validatePrivateBase(JSON.parse(previousRaw)))!==Core12.stable(privateBase))throw Error('Cadastro alterado em outra aba. Reabra o aplicativo antes de atualizar.');
+ const reconciled=reconcileBaseFleet(next);try{
+ localStorage.setItem(KEY+'fleet5',JSON.stringify(reconciled));
  localStorage.setItem(LOCAL_BASE_KEY,JSON.stringify(next));
- if(Core12.stable(validatePrivateBase(JSON.parse(localStorage.getItem(LOCAL_BASE_KEY))))!==Core12.stable(next))throw Error('Falha ao conferir a gravação do cadastro.');
- }catch(error){try{if(previousRaw===null)localStorage.removeItem(LOCAL_BASE_KEY);else localStorage.setItem(LOCAL_BASE_KEY,previousRaw);}catch{}throw error;}
+ if(Core12.stable(validatePrivateBase(JSON.parse(localStorage.getItem(LOCAL_BASE_KEY))))!==Core12.stable(next)||Core12.stable(JSON.parse(localStorage.getItem(KEY+'fleet5')))!==Core12.stable(reconciled))throw Error('Falha ao conferir a gravação do cadastro.');
+ }catch(error){try{if(previousRaw===null)localStorage.removeItem(LOCAL_BASE_KEY);else localStorage.setItem(LOCAL_BASE_KEY,previousRaw);if(previousFleet===null)localStorage.removeItem(KEY+'fleet5');else localStorage.setItem(KEY+'fleet5',previousFleet);}catch{}throw error;}
  return true;
 }
 const baseHome=homeView;homeView=function(){baseHome();if(PLAN.length)return;
@@ -1148,6 +1172,41 @@ const baseHome=homeView;homeView=function(){baseHome();if(PLAN.length)return;
 };
 $('farms').replaceChildren(...sectors.map(x=>new Option(x,x)));
 baseInput.onchange=async()=>{try{const file=baseInput.files[0];if(!file)return;if(file.size>30*1024*1024)throw Error('Arquivo muito grande.');const data=JSON.parse(await file.text());if(installPrivateBase(data.privateBase||data))location.reload();}catch(e){toast(e.message||'Não foi possível importar o cadastro.');}finally{baseInput.value='';}};
+// A chave não extraível permite consultar novas bases sem redistribuir o link.
+function teamKeyDB(mode,key){
+ return new Promise((resolve,reject)=>{
+  if(!globalThis.indexedDB){reject(Error('Armazenamento seguro indisponível.'));return;}
+  const req=indexedDB.open('schmidt-afericao-team:'+location.pathname.replace(/index\.html$/,''),1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('keys');
+  req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Feche outras abas para configurar o cadastro.'));
+  req.onsuccess=()=>{const db=req.result;try{const tx=db.transaction('keys',mode),store=tx.objectStore('keys');const op=mode==='readwrite'?store.put(key,'team'):store.get('team');tx.oncomplete=()=>{db.close();resolve(op.result);};tx.onabort=tx.onerror=()=>{db.close();reject(tx.error||Error('Não foi possível acessar a chave.'));};}catch(e){db.close();reject(e);}};
+ });
+}
+const teamBytes=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(x.length/4)*4,'=')),c=>c.charCodeAt(0));
+async function readTeamBase(secret){
+ const response=await fetch('./cadastro.protegido.json',{cache:'no-store',credentials:'same-origin',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('Cadastro indisponível. Conecte-se à internet.');
+ const content=await response.text();if(content.length>30000000)throw Error('Cadastro acima do limite.');
+ const sealed=JSON.parse(content);if(sealed.schema!=='schmidt-ativacao-v1'||typeof sealed.iv!=='string'||typeof sealed.data!=='string'||teamBytes(sealed.iv).length!==12)throw Error('Cadastro protegido inválido.');
+ let decoded;try{decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:teamBytes(sealed.iv),additionalData:new TextEncoder().encode('schmidt-ativacao-v1')},secret,teamBytes(sealed.data));}catch{throw Error('Este link não abre o cadastro atual. Solicite o link válido à equipe.');}
+ return validatePrivateBase(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(decoded)));
+}
+let baseCheckBusy=false,baseUpdateAvailable=false;
+async function checkTeamBase(interactive=false,confirmed=false){
+ if(baseCheckBusy||activationBusy||!privateBase.revision)return;
+ baseCheckBusy=true;
+ try{
+  if(!navigator.onLine){if(interactive)toast('Sem conexão. O cadastro atual continua disponível.');return;}
+  const secret=await teamKeyDB('readonly');if(!secret){if(interactive)toast('Abra o link da equipe uma vez para habilitar atualizações do cadastro.');return;}
+  const next=await readTeamBase(secret);
+  if(Core12.stable(next)===Core12.stable(privateBase)){baseUpdateAvailable=false;if(interactive)toast('Aplicativo e cadastro atualizados.');return 'current';}
+  if(next.revision<=privateBase.revision)throw Error('Cadastro antigo ou revisão repetida. A base atual foi preservada.');
+  baseUpdateAvailable=true;window.dispatchEvent(new Event('schmidt-base-status'));
+  if(!interactive)return 'available';
+  if(meaningfulDraft()){toast('Finalize ou salve a aferição em andamento antes de atualizar o cadastro.');return;}
+  if(installPrivateBase(next,false,confirmed))location.reload();
+ }catch(e){if(interactive)toast(e.message||'Não foi possível verificar o cadastro.');}
+ finally{baseCheckBusy=false;window.dispatchEvent(new Event('schmidt-base-status'));}
+}
 async function activateTeam(){
  const fragment=new URLSearchParams(location.hash.slice(1));let key=fragment.get('ativar');if(key===null)return;
  // O segredo fica apenas no fragmento, não no pedido HTTP; remover antes de qualquer I/O.
@@ -1155,37 +1214,39 @@ async function activateTeam(){
  activationBusy=true;activationMessage='Carregando o cadastro protegido. Não feche esta tela.';if(active!=='home')tab('home');homeView();
  try{
  if(!/^[A-Za-z0-9_-]{43}$/.test(key)||!globalThis.crypto?.subtle)throw Error('Link de ativação inválido ou navegador incompatível.');
- const bytes=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(x.length/4)*4,'=')),c=>c.charCodeAt(0));
- const raw=bytes(key);key='';const secret=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);raw.fill(0);
- const response=await fetch('./cadastro.protegido.json',{cache:'no-store',credentials:'same-origin',referrerPolicy:'no-referrer'});if(!response.ok)throw Error('Cadastro indisponível. Conecte-se à internet e abra novamente o link da equipe.');
- const content=await response.text();if(content.length>30000000)throw Error('Cadastro acima do limite.');
- const sealed=JSON.parse(content);if(sealed.schema!=='schmidt-ativacao-v1'||typeof sealed.iv!=='string'||typeof sealed.data!=='string'||bytes(sealed.iv).length!==12)throw Error('Cadastro protegido inválido.');
- let decoded;try{decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(sealed.iv),additionalData:new TextEncoder().encode('schmidt-ativacao-v1')},secret,bytes(sealed.data));}catch{throw Error('Este link não abre o cadastro atual. Solicite o link válido à equipe.');}
- const next=validatePrivateBase(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(decoded)));
- if(installPrivateBase(next,false)){location.reload();return;}
- activationMessage='Cadastro já configurado ou atualização cancelada.';
+ const raw=teamBytes(key);key='';const secret=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);raw.fill(0);
+ const next=await readTeamBase(secret);
+ const same=privateBase.revision&&Core12.stable(privateBase)===Core12.stable(next);
+ if(!same&&privateBase.revision&&next.revision<=privateBase.revision)throw Error('Cadastro antigo ou revisão repetida. A base atual foi preservada.');
+ if(!same&&privateBase.revision&&meaningfulDraft())throw Error('Finalize ou salve a aferição em andamento antes de atualizar o cadastro.');
+ const installed=!same&&installPrivateBase(next,false);
+ if(same||installed){try{await teamKeyDB('readwrite',secret);}catch{toast('Cadastro disponível. Para futuras atualizações, abra novamente o link da equipe.');}if(installed){location.reload();return;}}
+ activationMessage=same?'Cadastro já configurado.':'Atualização cancelada.';
  }catch(error){activationMessage=error.message||'Não foi possível ativar o cadastro.';toast(activationMessage);}
  finally{key='';activationBusy=false;if(active==='home')homeView();}
 }
 window.addEventListener('hashchange',()=>{if(!activationBusy)activateTeam();});
 activateTeam();
 if(active==='home')homeView();
+if(!location.hash){let continueUpdate=false;try{continueUpdate=sessionStorage.getItem('schmidt-update-cadastro')==='1';sessionStorage.removeItem('schmidt-update-cadastro');}catch{}checkTeamBase(continueUpdate,continueUpdate);}
+window.addEventListener('online',()=>checkTeamBase(false));
 </script><script id="app-update-controller">
 (()=>{'use strict';
 const notice=document.createElement('div');notice.className='app-update-notice';notice.hidden=true;notice.setAttribute('role','status');
 const label=document.createElement('span');label.textContent='Uma atualização está disponível.';
 const apply=document.createElement('button');apply.type='button';apply.className='primary';apply.textContent='Atualizar agora';notice.append(label,apply);document.querySelector('header').after(notice);
-const tile=v9Tile('Atualizar aplicativo','Verificar se há melhorias disponíveis',()=>check(true));v9Manage.append(tile);
+const tile=v9Tile('Atualizar aplicativo','Verificar aplicativo e cadastro',()=>check(true));v9Manage.append(tile);
 let registration=null,busy=false,applying=false,readyTimer=null;
 const supported=location.protocol!=='file:'&&isSecureContext&&'serviceWorker' in navigator;
-function refresh(){const waiting=!!(registration&&registration.waiting&&navigator.serviceWorker.controller);if(!applying){apply.disabled=false;label.textContent='Uma atualização está disponível.';}notice.hidden=!waiting;tile.querySelector('strong').textContent=waiting?'Atualização disponível':'Atualizar aplicativo';tile.querySelector('small').textContent=waiting?'Instalar melhorias sem perder os registros':'Verificar se há melhorias disponíveis';}
+function refresh(){const waiting=!!(registration&&registration.waiting&&navigator.serviceWorker.controller);if(!applying){apply.disabled=false;label.textContent='Uma atualização está disponível.';}notice.hidden=!waiting;tile.querySelector('strong').textContent=waiting||baseUpdateAvailable?'Atualização disponível':'Atualizar aplicativo';tile.querySelector('small').textContent=waiting?'Instalar melhorias sem perder os registros':baseUpdateAvailable?'Novo cadastro disponível':'Verificar aplicativo e cadastro';}
 function follow(worker){if(!worker)return;worker.addEventListener('statechange',refresh);}
 async function init(){if(!supported)return null;registration=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});registration.addEventListener('updatefound',()=>follow(registration.installing));follow(registration.installing);refresh();return registration;}
 const boot=init().catch(()=>null);
 function waitInstall(worker){return new Promise(resolve=>{if(!worker||['installed','activated','redundant'].includes(worker.state)){resolve();return;}let timer=setTimeout(done,20000);function done(){clearTimeout(timer);worker.removeEventListener('statechange',onState);resolve();}function onState(){if(['installed','activated','redundant'].includes(worker.state))done();}worker.addEventListener('statechange',onState);});}
-async function check(interactive=false){if(busy)return;if(!supported){if(interactive)toast('Abra o aplicativo pelo endereço seguro da equipe para receber atualizações.');return;}busy=true;tile.disabled=true;try{const reg=registration||await boot||await init();if(!reg)throw Error('Não foi possível preparar o aplicativo.');if(reg.waiting&&navigator.serviceWorker.controller){refresh();if(interactive)await install();return;}if(!navigator.onLine){if(interactive)toast('Sem conexão. Continue utilizando o aplicativo normalmente.');return;}if(interactive)toast('Verificando atualizações…');await reg.update();const worker=reg.installing;if(worker)await waitInstall(worker);refresh();if(reg.waiting&&navigator.serviceWorker.controller){if(interactive)await install();}else if(interactive)toast(worker&&worker.state==='redundant'?'Atualização não concluída. Tente novamente mais tarde.':reg.active?'Aplicativo atualizado.':'Preparando o acesso offline.');}catch(e){if(interactive)toast('Não foi possível verificar. Continue usando a versão disponível.');}finally{busy=false;tile.disabled=false;}}
-async function install(){if(applying||!registration?.waiting)return;if(!confirm('Instalar a atualização? Seus registros e o rascunho serão preservados neste navegador.'))return;try{gather();if(!storageOK||!put(KEY+'draft',d)){toast('Não foi possível salvar o rascunho. Exporte um backup antes de atualizar.');return;}const snap=JSON.stringify(backup12());if(!put(KEY+'beforeAppUpdate',JSON.parse(snap))){toast('Não foi possível criar a cópia de segurança. Exporte um backup e libere espaço antes de atualizar.');return;}applying=true;apply.disabled=true;label.textContent='Preparando atualização…';const channel=new MessageChannel();channel.port1.onmessage=e=>{if(e.data?.status==='busy'){clearTimeout(readyTimer);applying=false;apply.disabled=false;label.textContent='Feche outras abas do Aferição e tente novamente.';}else if(e.data?.status==='error'){clearTimeout(readyTimer);applying=false;apply.disabled=false;label.textContent='Não foi possível ativar. Tente novamente.';}};registration.waiting.postMessage({type:'afericao-atualizar'},[channel.port2]);readyTimer=setTimeout(()=>{applying=false;apply.disabled=false;label.textContent='Atualização ainda não concluída. Tente novamente.';},25000);}catch(e){applying=false;apply.disabled=false;toast('Não foi possível proteger os dados. Exporte o backup antes de atualizar.');}}
+async function check(interactive=false){if(busy)return;if(!supported){if(interactive)toast('Abra o aplicativo pelo endereço seguro da equipe para receber atualizações.');return;}busy=true;tile.disabled=true;try{const reg=registration||await boot||await init();if(!reg)throw Error('Não foi possível preparar o aplicativo.');if(reg.waiting&&navigator.serviceWorker.controller){refresh();if(interactive)await install();return;}if(!navigator.onLine){if(interactive)toast('Sem conexão. Continue utilizando o aplicativo normalmente.');return;}if(interactive)toast('Verificando atualizações…');await reg.update();const worker=reg.installing;if(worker)await waitInstall(worker);refresh();if(reg.waiting&&navigator.serviceWorker.controller){if(interactive)await install();}else if(interactive){if(worker&&worker.state==='redundant')toast('Atualização não concluída. Tente novamente mais tarde.');else if(!reg.active)toast('Preparando o acesso offline.');else if(PLAN.length){if(baseCheckBusy){toast('Cadastro em verificação. Tente novamente em instantes.');}else await checkTeamBase(true);}else toast('Aplicativo atualizado.');}}catch(e){if(interactive)toast('Não foi possível verificar. Continue usando a versão disponível.');}finally{busy=false;tile.disabled=false;}}
+async function install(){if(applying||!registration?.waiting)return;if(!confirm('Instalar a atualização do aplicativo e, se disponível, do cadastro? Os registros serão preservados. Se houver uma aferição em andamento, o cadastro será atualizado depois.'))return;try{gather();if(!storageOK||!put(KEY+'draft',d)){toast('Não foi possível salvar o rascunho. Exporte um backup antes de atualizar.');return;}const snap=JSON.stringify(backup12());if(!put(KEY+'beforeAppUpdate',JSON.parse(snap))){toast('Não foi possível criar a cópia de segurança. Exporte um backup e libere espaço antes de atualizar.');return;}applying=true;apply.disabled=true;label.textContent='Preparando atualização…';const channel=new MessageChannel();channel.port1.onmessage=e=>{if(e.data?.status==='busy'){clearTimeout(readyTimer);applying=false;apply.disabled=false;label.textContent='Feche outras abas do Aferição e tente novamente.';}else if(e.data?.status==='error'){clearTimeout(readyTimer);applying=false;apply.disabled=false;label.textContent='Não foi possível ativar. Tente novamente.';}};registration.waiting.postMessage({type:'afericao-atualizar'},[channel.port2]);readyTimer=setTimeout(()=>{applying=false;apply.disabled=false;label.textContent='Atualização ainda não concluída. Tente novamente.';},25000);}catch(e){applying=false;apply.disabled=false;toast('Não foi possível proteger os dados. Exporte o backup antes de atualizar.');}}
 apply.onclick=install;
-if(supported){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applying){clearTimeout(readyTimer);location.reload();}else refresh();});boot.then(()=>check(false));window.addEventListener('online',()=>check(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false);});}
+window.addEventListener('schmidt-base-status',refresh);
+if(supported){navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applying){clearTimeout(readyTimer);try{sessionStorage.setItem('schmidt-update-cadastro','1');}catch{}location.reload();}else refresh();});boot.then(()=>check(false));window.addEventListener('online',()=>check(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(false);});}
 })();
 </script></body></html>
