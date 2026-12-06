@@ -1941,7 +1941,7 @@ const Plot121=Object.freeze({
 // Estado somente visual: não participa da aferição, dos relatórios ou do armazenamento.
 const plot121={signature:'',index:-1,reference:'target',width:0,view:'fit',zoom:1,height:'normal',band:true,grid:true,connect:true};
 function profileVisualGeometry(width,count,view,zoom,height){
- const base=Math.max(280,Math.round(width||350)),factor=Number.isFinite(zoom)?Math.max(1,Math.min(3,zoom)):1;
+ const base=Math.max(200,Math.round(width||350)),factor=Number.isFinite(zoom)?Math.max(1,Math.min(3,zoom)):1;
  const W=view==='detail'?Math.min(28000,Math.round(Math.max(base,count*44+64)*factor)):base,H=height==='expanded'?386:(base<=480&&count<=15&&view==='fit'?244:286);
  return {W,H,B:H-62};
 }
@@ -1975,11 +1975,13 @@ $('chartMean').onchange=()=>{plot121.reference=$('chartMean').checked?'mean':'ta
 drawProfile7=function(r){
  const single=d.mode==='single';if(single&&$('chartUnit').value==='dev')$('chartUnit').value='rate';const unit=$('chartUnit').value,bar=$('chartStyle').value==='bars',mass=unit==='mass',dev=unit==='dev',same=r.rows.length&&r.rows.every(x=>Math.abs(x.area-r.rows[0].area)<1e-10),hasTarget=!single&&(!mass||same),target=dev?0:mass?r.rows[0]?.ideal:r.target,low=dev?-r.tol:target*(1-r.tol/100),high=dev?r.tol:target*(1+r.tol/100),values=r.rows.map(x=>dev?x.dev:mass?x.net:x.rate),vals=values.filter(finite),avg=r.complete&&vals.length?mean(vals):NaN,units=dev?'%':mass?'g':'kg/ha';
  v92Tip.hidden=true;v92Chart.onscroll=null;v92Unit.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.dataset.unit===unit);b.setAttribute('aria-pressed',String(b.dataset.unit===unit));b.disabled=b.dataset.unit==='dev'&&single;});v92Type.textContent=bar?'Perfil':'Colunas';
- if(!r.rows.length||!vals.length){html('profileChart','<p class="muted">Aguardando pesagens.</p>');plotRefs121.hidden=true;plotInspect121.hidden=true;plotLayout.hidden=true;plotQuality.hidden=true;plotMap.hidden=true;plotSettings.hidden=true;plotNavigator.hidden=true;return;}
+ if(!r.rows.length||!vals.length){html('profileChart','<p class="muted">Aguardando pesagens.</p>');plotRefs121.hidden=true;plotInspect121.hidden=true;plotLayout.hidden=true;plotQuality.hidden=true;plotMap.hidden=true;plotSettings.hidden=true;plotNavigator.hidden=true;plot121.width=0;return;}
  plotRefs121.hidden=false;plotInspect121.hidden=false;plotLayout.hidden=false;plotQuality.hidden=false;plotMap.hidden=false;plotSettings.hidden=false;zoomRange.value=String(plot121.zoom);zoomValue.textContent=fmt(plot121.zoom,1)+'×';heightSelect.value=plot121.height;for(const [key,input] of layerInputs){input.checked=plot121[key];input.disabled=key==='band'?!hasTarget:key==='connect'?bar:false;}const useMean=plot121.reference==='mean'||!hasTarget,both=plot121.reference==='both'&&hasTarget&&finite(avg);plotBoth121.disabled=!hasTarget||!finite(avg);plotBoth121.setAttribute('aria-pressed',String(both));plotBoth121.classList.toggle('chosen',both);for(const [b,k] of [[plotFit,'fit'],[plotDetail,'detail']]){b.classList.toggle('chosen',plot121.view===k);b.setAttribute('aria-pressed',String(plot121.view===k));}plotMeta121.disabled=!hasTarget;plotMean121.disabled=!finite(avg);plotMeta121.classList.toggle('chosen',!useMean&&!both);plotMean121.classList.toggle('chosen',useMean);plotMeta121.setAttribute('aria-pressed',String(!useMean&&!both));plotMean121.setAttribute('aria-pressed',String(useMean));
  const ref=useMean?avg:target,fmtV=v=>fmt(v,mass?2:dev?1:1),colorRef=useMean?'#94691e':'#00564d';
  plotRefText121.replaceChildren();const info=v9El('div','p121-refmain');info.append(v9El('span','',useMean?'Média dos pontos':'Meta'),v9El('strong','',finite(ref)?fmtV(ref)+' '+units:'—'));plotRefText121.append(info);if(hasTarget)plotRefText121.append(v9El('small','',`Tolerância: ${fmtV(low)} a ${fmtV(high)} ${units}`));if(both)plotRefText121.append(v9El('small','',`Média dos pontos: ${fmtV(avg)} ${units}`));
- const {W,H,B}=profileVisualGeometry(v92Chart.clientWidth,r.count,plot121.view,plot121.zoom,plot121.height),L=49,R=W-16,T=25,pos=r.rows.map(x=>x.pos),validPos=r.ordered&&profilePhysicalPositions(pos),x=i=>validPos?profilePositionX(pos[i],pos[0],pos.at(-1),L+14,R-14):L+(i+.5)*(R-L)/r.count,scale=Plot121.scale(values,hasTarget?[low,high,ref,...(both?[avg]:[])]:[ref],dev),y=v=>B-(v-scale.lo)/(scale.hi-scale.lo)*(B-T),xs=r.rows.map((_,i)=>x(i)),showLabels=Plot121.labels(xs,Math.max(36,...r.rows.map(a=>validPos?fmt(a.pos,1).length*6+8:36))),signature=JSON.stringify([unit,bar,ref,both,values,pos,W,H,plot121.band,plot121.grid,plot121.connect]);
+ const measuredChartWidth=Math.round(v92Chart.clientWidth);plot121.width=measuredChartWidth;
+ if(!measuredChartWidth&&typeof scheduleProfileResize==='function')scheduleProfileResize(true);
+ const {W,H,B}=profileVisualGeometry(measuredChartWidth,r.count,plot121.view,plot121.zoom,plot121.height),L=49,R=W-16,T=25,pos=r.rows.map(x=>x.pos),validPos=r.ordered&&profilePhysicalPositions(pos),x=i=>validPos?profilePositionX(pos[i],pos[0],pos.at(-1),L+14,R-14):L+(i+.5)*(R-L)/r.count,scale=Plot121.scale(values,hasTarget?[low,high,ref,...(both?[avg]:[])]:[ref],dev),y=v=>B-(v-scale.lo)/(scale.hi-scale.lo)*(B-T),xs=r.rows.map((_,i)=>x(i)),showLabels=Plot121.labels(xs,Math.max(36,...r.rows.map(a=>validPos?fmt(a.pos,1).length*6+8:36))),signature=JSON.stringify([unit,bar,ref,both,values,pos,W,H,plot121.band,plot121.grid,plot121.connect]);
  const line=(x1,y1,x2,y2,stroke,sw=1,extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="${sw}" ${extra}/>`;
  let svg=`<svg class="p121-svg" viewBox="0 0 ${W} ${H}" style="width:${W}px;min-width:100%;height:auto" role="group" aria-label="Perfil transversal, ${units}">`;
  if(validPos&&pos[0]<0&&pos.at(-1)>0){const cx=L+14+(0-pos[0])/(pos.at(-1)-pos[0])*(R-L-28);svg+=line(cx,T,cx,B,'#b4c5bb',1,'stroke-dasharray="3 4"')+`<text x="${cx}" y="14" font-size="10" text-anchor="middle" fill="#52675e">Centro</text>`;}
@@ -2098,21 +2100,38 @@ const labBase122=lab12;lab12=function(){labBase122();const o=filterDash7().find(
 const Checkpoint122={
  open(){return new Promise((res,rej)=>{if(!window.indexedDB){rej(Error('IndexedDB indisponível'));return;}const q=indexedDB.open('schmidt_afericao_checkpoint',1);let blocked=false;q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('snapshots'))q.result.createObjectStore('snapshots',{keyPath:'id'});};q.onsuccess=()=>{if(blocked){q.result.close();return;}q.result.onversionchange=()=>q.result.close();res(q.result);};q.onerror=()=>rej(q.error);q.onblocked=()=>{blocked=true;rej(Error('Banco bloqueado'));};});},
  stamp(value){return value?{at:value.at,revision:value.revision||0}:null;},
+ async digest(value){
+  if(!globalThis.crypto?.subtle)throw Error('Verificação de integridade indisponível.');
+  const bytes=new TextEncoder().encode(Core12.stable({at:value.at,revision:value.revision,payload:value.payload}));
+  const hash=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+ },
+ async verify(value,slot){
+  if(value===undefined)return value;
+  if(!value||value.id!==slot||typeof value.at!=='string'||!Number.isFinite(Date.parse(value.at))||!Object.hasOwn(value,'payload')||!Number.isSafeInteger(value.revision??0)||(value.revision??0)<0)throw Error('Ponto de recuperação inconsistente.');
+  // Pontos históricos anteriores à assinatura continuam legíveis; não declarar integridade criptográfica deles.
+  if(value.integrity===undefined)return value;
+  if(typeof value.integrity!=='string'||!/^[a-f0-9]{64}$/.test(value.integrity)||await this.digest(value)!==value.integrity)throw Error('Integridade do ponto de recuperação inválida. Preserve o ponto anterior e o backup JSON.');
+  return value;
+ },
  async write(payload,slot='latest',expected){
   if(!['latest','preImport'].includes(slot))throw Error('Ponto de recuperação inválido.');
   // Captura independente antes de qualquer espera. Compatível com snapshots anteriores à revisão.
   const copy=JSON.parse(JSON.stringify(payload)),previous=slot==='latest'?'previousLatest':'previousPreImport';
-  const base=expected===undefined?this.stamp(await this.read(slot)):expected;
+  const verified=await this.read(slot),base=expected===undefined?this.stamp(verified):expected;
+  if(Core12.stable(base)!==Core12.stable(this.stamp(verified)))throw Error('Ponto alterado em outra aba. Confira a cópia atual e tente novamente.');
+  const revision=(verified?.revision||0)+1;if(!Number.isSafeInteger(revision)||revision<1)throw Error('Revisão inválida.');
+  const record={id:slot,at:new Date().toISOString(),revision,payload:copy};
+  record.integrity=await this.digest(record);
   const db=await this.open();try{return await new Promise((resolve,reject)=>{
    const tx=db.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots'),query=store.get(slot);let result,reason;
    tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(reason||tx.error||Error('Gravação abortada'));
    query.onsuccess=()=>{
     const current=query.result,actual=this.stamp(current);
-    if(Core12.stable(actual)!==Core12.stable(base)){reason=Error('Ponto alterado em outra aba. Confira a cópia atual e tente novamente.');tx.abort();return;}
-    const revision=(current?.revision||0)+1;if(!Number.isSafeInteger(revision)||revision<1){reason=Error('Revisão inválida.');tx.abort();return;}
+    if(Core12.stable(actual)!==Core12.stable(base)||Core12.stable(current)!==Core12.stable(verified)){reason=Error('Ponto alterado em outra aba. Confira a cópia atual e tente novamente.');tx.abort();return;}
     try{
      if(current)store.put({...current,id:previous});
-     const record={id:slot,at:new Date().toISOString(),revision,payload:copy};store.put(record);
+     store.put(record);
      const verify=store.get(slot);verify.onsuccess=()=>{if(Core12.stable(verify.result)!==Core12.stable(record)){reason=Error('Falha ao conferir o ponto de recuperação.');tx.abort();return;}result=verify.result;};
     }catch(e){reason=e;tx.abort();}
    };
@@ -2120,7 +2139,7 @@ const Checkpoint122={
  },
  async read(slot='latest'){
   if(!['latest','preImport','previousLatest','previousPreImport'].includes(slot))throw Error('Ponto de recuperação inválido.');
-  const db=await this.open();try{return await new Promise((res,rej)=>{const t=db.transaction('snapshots','readonly'),q=t.objectStore('snapshots').get(slot);t.oncomplete=()=>res(q.result);t.onabort=()=>rej(t.error||Error('Leitura abortada'));});}finally{db.close();}
+  const db=await this.open();let value;try{value=await new Promise((res,rej)=>{const t=db.transaction('snapshots','readonly'),q=t.objectStore('snapshots').get(slot);t.oncomplete=()=>res(q.result);t.onabort=()=>rej(t.error||Error('Leitura abortada'));});}finally{db.close();}return this.verify(value,slot);
  }
 };
 const backupPrev122=backup12;backup12=function(){const o=backupPrev122();return {...o,appVersion:'12.2',library122:X122.library,evidence122:X122.notes};};
@@ -2130,7 +2149,7 @@ const importPrev122=$('importFile').onchange;$('importFile').onchange=async()=>{
  if((payload.library122?.length||Object.keys(payload.evidence122||{}).length)&&!confirm('Importar também as observações e regulagens confirmadas, preservando as locais?')){$('importFile').value='';return;}
  const beforeMsg=$('historyMsg').textContent;$('historyMsg').textContent='';await importPrev122();if(!$('historyMsg').textContent||$('historyMsg').textContent.startsWith('Falha')){if(!$('historyMsg').textContent)$('historyMsg').textContent=beforeMsg;return;}
  const incomingById=new Map(payload.history.map(o=>[o.id,o]));const accepted=new Set(history.filter(o=>incomingById.has(o.id)&&Core12.stable(normalized(o))===Core12.stable(normalized(incomingById.get(o.id)))).map(o=>o.id));for(const x of payload.library122||[])if(accepted.has(x.id)&&!X122.library.some(y=>y.id===x.id))X122.library.push(x);for(const [k,v] of Object.entries(payload.evidence122||{}))if(accepted.has(k)&&!Object.hasOwn(X122.notes,k))X122.notes[k]=v;put(KEY+'library122',X122.library);put(KEY+'evidence122',X122.notes);};
-const checkpointPanel122=v9Details('Cópia de segurança no navegador',[]),checkpointState122=e122('p','muted','Crie um ponto de recuperação adicional. Exporte o JSON para transferir entre celulares ou versões.');checkpointPanel122.append(checkpointState122,v9Button('Criar ponto de recuperação',async()=>{try{await Checkpoint122.write(backup12());checkpointState122.textContent='Ponto de recuperação gravado neste navegador.';}catch(e){checkpointState122.textContent='Armazenamento indisponível. Use o backup JSON.';}},''),v9Button('Baixar ponto de recuperação',async()=>{try{const x=await Checkpoint122.read();if(!x){checkpointState122.textContent='Nenhum ponto de recuperação encontrado.';return;}download('Schmidt_Recuperacao_'+dateNow()+'.json',JSON.stringify(x.payload,null,2),'application/json');checkpointState122.textContent='Cópia preparada. Importe o JSON para recuperar os registros.';}catch(e){checkpointState122.textContent='Não foi possível acessar o ponto de recuperação.';}},''));v12DataNote.after(checkpointPanel122);
+const checkpointPanel122=v9Details('Cópia de segurança no navegador',[]),checkpointState122=e122('p','muted','Crie um ponto de recuperação adicional. Exporte o JSON para transferir entre celulares ou versões.');checkpointPanel122.append(checkpointState122,v9Button('Criar ponto de recuperação',async()=>{try{await Checkpoint122.write(backup12());checkpointState122.textContent='Ponto de recuperação gravado e verificado neste navegador.';}catch(e){checkpointState122.textContent='Não foi possível gravar: '+e.message+' Use o backup JSON.';}},''),v9Button('Baixar ponto de recuperação',async()=>{try{const x=await Checkpoint122.read();if(!x){checkpointState122.textContent='Nenhum ponto de recuperação encontrado.';return;}download('Schmidt_Recuperacao_'+dateNow()+'.json',JSON.stringify(x.payload,null,2),'application/json');checkpointState122.textContent='Cópia preparada. Importe o JSON para recuperar os registros.';}catch(e){checkpointState122.textContent='Não foi possível acessar o ponto: '+e.message;}},''));v12DataNote.after(checkpointPanel122);
 // One report engine for compact and complete; comparative uses two identical scales in a separate evidence section.
 function appendReport122(base,heading,lines){const g=base.getContext('2d'),W=base.width,P=50,max=W-2*P;g.font='26px Arial';const wrapped=[];for(const line of lines){let s='';for(const word of String(line).split(/\s+/)){if(s&&g.measureText(s+' '+word).width>max){wrapped.push(s);s=word;}else s+=(s?' ':'')+word;}if(s)wrapped.push(s);}const c=document.createElement('canvas');c.width=W;c.height=base.height+100+wrapped.length*38;const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,W,c.height);ctx.drawImage(base,0,0);ctx.fillStyle='#00564d';ctx.font='bold 34px Arial';ctx.fillText(heading,P,base.height+52,max);ctx.fillStyle='#263b33';ctx.font='26px Arial';wrapped.forEach((s,i)=>ctx.fillText(s,P,base.height+94+i*38,max));ctx.fillStyle='#00564d';ctx.fillRect(0,c.height-7,W,7);return c;}
 function compareProfile122(base,a,r){const W=1080,P=50,H=390,c=document.createElement('canvas');c.width=W;c.height=base.height+H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,c.height);g.drawImage(base,0,0);const top=base.height;const text=(s,x,y,size=25,color='#263b33',align='left',bold=false)=>{g.font=`${bold?'bold ':''}${size}px Arial`;g.fillStyle=color;g.textAlign=align;g.fillText(s,x,y);};const L=120,R=1015,T=top+113,B=top+308,max0=Math.max(a.target*(1+r.tol/100),...a.rows.map(x=>x.rate),...r.rows.map(x=>x.rate)),step=niceStep(max0/4),max=Math.ceil(max0/step)*step,y=v=>B-v/max*(B-T),x=i=>L+14+(r.rows[i].pos-r.rows[0].pos)*(R-L-28)/Math.max(1e-9,r.rows.at(-1).pos-r.rows[0].pos);text('Comparação transversal',P,top+43,32,'#00564d','left',true);text('Anterior',P,top+83,23,'#94691e');text('Reteste',P+250,top+83,23,'#00564d');text('Mesma escala · kg/ha',R,top+83,22,'#52675e','right');function line(x1,y1,x2,y2,color,w=2,dash=[]){g.strokeStyle=color;g.lineWidth=w;g.setLineDash(dash);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);}for(let v=0;v<=max+1e-8;v+=step){line(L,y(v),R,y(v),'#dce5df');text(fmt(v,0),L-12,y(v)+7,20,'#52675e','right');}g.fillStyle='#e4efe8';const lo=r.target*(1-r.tol/100),hi=r.target*(1+r.tol/100);g.globalAlpha=.65;g.fillRect(L,y(Math.min(max,hi)),R-L,y(lo)-y(Math.min(max,hi)));g.globalAlpha=1;line(L,y(r.target),R,y(r.target),'#52675e',2);for(const [series,color,dash] of [[a.rows,'#94691e',[9,5]],[r.rows,'#00564d',[]]]){for(let i=1;i<series.length;i++)line(x(i-1),y(series[i-1].rate),x(i),y(series[i].rate),color,4,dash);series.forEach((v,i)=>{g.fillStyle=color;g.beginPath();g.arc(x(i),y(v.rate),Math.max(2,series.length>40?2:5),0,2*Math.PI);g.fill();});}const labels=Plot121.labels(r.rows.map((_,i)=>x(i)),65);labels.forEach((v,i)=>{if(v)text('B'+(i+1),x(i),B+30,21,'#52675e','center');});text('Faixa sombreada = tolerância da meta',P,top+367,21,'#52675e');return c;}
@@ -2266,7 +2285,13 @@ function reconcileBaseFleet(next){
  }
  return [...fresh.values()];
 }
+// Compartilha a exclusão cooperativa da importação e não atravessa diário pendente.
+function baseInstallReady(){
+ if(importRecoveryPending()||!storageOK||!IMPORT_KEYS.every(k=>localPersistence.check(k).ok)){notifyPersistenceFailure();throw Error('Confira a recuperação e os dados locais antes de alterar o cadastro. '+persistenceMessage());}
+}
+function installPrivateBaseLocked(next,ask=true,confirmed=false){return withImportLock(()=>installPrivateBase(next,ask,confirmed));}
 function installPrivateBase(next,ask=true,confirmed=false){
+ baseInstallReady();
  next=validatePrivateBase(next);
  if(next.history.some(h=>{const o=normalized(h);return !calc(o).complete||!finite(computed(o).estimate);}))throw Error('O cadastro contém uma aferição histórica inválida.');
  if(privateBase.revision&&Core12.stable(privateBase)===Core12.stable(next)){toast('Cadastro já configurado.');return false;}
@@ -2275,15 +2300,28 @@ function installPrivateBase(next,ask=true,confirmed=false){
  if(privateBase.revision&&meaningfulDraft())throw Error('Finalize ou salve a aferição em andamento antes de atualizar o cadastro.');
  if(privateBase.revision&&next.revision<=privateBase.revision)throw Error('Cadastro antigo ou revisão repetida. A base atual foi preservada.');
  if(!confirmed&&(ask||privateBase.revision)&&!confirm(privateBase.revision?'Atualizar cadastro agrícola? As aferições já salvas serão mantidas.':'Configurar os lotes e equipamentos da equipe?'))return false;
- gather();if(!put(KEY+'draft',normalized(d)))throw Error('Não foi possível preservar o rascunho.');
+ baseInstallReady();gather();if(!put(KEY+'draft',normalized(d)))throw Error('Não foi possível preservar o rascunho.');
  const prior=backup12();if(!put(KEY+'beforeBaseImport',prior))throw Error('Não foi possível guardar a cópia de segurança. Exporte um backup.');
  const previousRaw=localStorage.getItem(LOCAL_BASE_KEY),previousFleet=localStorage.getItem(KEY+'fleet5');
  if(previousRaw&&!baseLoadError&&Core12.stable(validatePrivateBase(JSON.parse(previousRaw)))!==Core12.stable(privateBase))throw Error('Cadastro alterado em outra aba. Reabra o aplicativo antes de atualizar.');
- const reconciled=reconcileBaseFleet(next);try{
- localStorage.setItem(KEY+'fleet5',JSON.stringify(reconciled));
- localStorage.setItem(LOCAL_BASE_KEY,JSON.stringify(next));
- if(Core12.stable(validatePrivateBase(JSON.parse(localStorage.getItem(LOCAL_BASE_KEY))))!==Core12.stable(next)||Core12.stable(JSON.parse(localStorage.getItem(KEY+'fleet5')))!==Core12.stable(reconciled))throw Error('Falha ao conferir a gravação do cadastro.');
- }catch(error){try{if(previousRaw===null)localStorage.removeItem(LOCAL_BASE_KEY);else localStorage.setItem(LOCAL_BASE_KEY,previousRaw);if(previousFleet===null)localStorage.removeItem(KEY+'fleet5');else localStorage.setItem(KEY+'fleet5',previousFleet);}catch{}throw error;}
+ const reconciled=reconcileBaseFleet(next),fleetRaw=JSON.stringify(reconciled),baseRaw=JSON.stringify(next);
+ baseInstallReady();
+ if(localStorage.getItem(LOCAL_BASE_KEY)!==previousRaw||localStorage.getItem(KEY+'fleet5')!==previousFleet)throw Error('Cadastro ou equipamentos alterados em outra aba.');
+ let fleetWritten=false,baseWritten=false;
+ try{
+ localStorage.setItem(KEY+'fleet5',fleetRaw);fleetWritten=true;
+ localStorage.setItem(LOCAL_BASE_KEY,baseRaw);baseWritten=true;
+ if(localStorage.getItem(LOCAL_BASE_KEY)!==baseRaw||localStorage.getItem(KEY+'fleet5')!==fleetRaw)throw Error('Falha ao conferir a gravação do cadastro.');
+ }catch(error){
+  // Nunca substituir uma gravação divergente de outra aba ao desfazer a nossa.
+  let restored=true;
+  for(const [key,written,ours,prior] of [[LOCAL_BASE_KEY,baseWritten,baseRaw,previousRaw],[KEY+'fleet5',fleetWritten,fleetRaw,previousFleet]]){
+   if(!written)continue;
+   try{if(localStorage.getItem(key)!==ours){restored=false;continue;}if(prior===null)localStorage.removeItem(key);else localStorage.setItem(key,prior);if(localStorage.getItem(key)!==prior)restored=false;}catch{restored=false;}
+  }
+  if(!restored){notifyPersistenceFailure();throw Error('Cadastro não concluído; a reversão não pôde ser confirmada. Preserve os dados e exporte a cópia anterior.');}
+  throw error;
+ }
  return true;
 }
 function accessForm(){
@@ -2316,7 +2354,7 @@ const baseHome=homeView;homeView=function(){baseHome();if(PLAN.length)return;
  }else fieldHome.replaceChildren(...[intro,setup].filter(Boolean));
 };
 $('farms').replaceChildren(...sectors.map(x=>new Option(x,x)));
-baseInput.onchange=async()=>{try{const file=baseInput.files[0];if(!file)return;if(file.size>30*1024*1024)throw Error('Arquivo muito grande.');const data=JSON.parse(await file.text());if(installPrivateBase(data.privateBase||data))location.reload();}catch(e){toast(e.message||'Não foi possível importar o cadastro.');}finally{baseInput.value='';}};
+baseInput.onchange=async()=>{try{const file=baseInput.files[0];if(!file)return;if(file.size>30*1024*1024)throw Error('Arquivo muito grande.');const data=JSON.parse(await file.text());if(await installPrivateBaseLocked(data.privateBase||data))location.reload();}catch(e){toast(e.message||'Não foi possível importar o cadastro.');}finally{baseInput.value='';}};
 // A chave não extraível permite consultar novas bases sem redistribuir o link.
 function teamKeyDB(mode,key){
  return new Promise((resolve,reject)=>{
@@ -2348,7 +2386,7 @@ async function checkTeamBase(interactive=false,confirmed=false){
   baseUpdateAvailable=true;window.dispatchEvent(new Event('schmidt-base-status'));
   if(!interactive)return 'available';
   if(meaningfulDraft()){toast('Finalize ou salve a aferição em andamento antes de atualizar o cadastro.');return;}
-  if(installPrivateBase(next,false,confirmed))location.reload();
+  if(await installPrivateBaseLocked(next,false,confirmed))location.reload();
  }catch(e){if(interactive)toast(e.message||'Não foi possível verificar o cadastro.');}
  finally{baseCheckBusy=false;window.dispatchEvent(new Event('schmidt-base-status'));}
 }
@@ -2366,7 +2404,7 @@ async function activateTeam(entered=null){
  const same=privateBase.revision&&Core12.stable(privateBase)===Core12.stable(next);
  if(!same&&privateBase.revision&&next.revision<=privateBase.revision)throw Error('Cadastro antigo ou revisão repetida. A base atual foi preservada.');
  if(!same&&privateBase.revision&&meaningfulDraft())throw Error('Finalize ou salve a aferição em andamento antes de atualizar o cadastro.');
- const installed=!same&&installPrivateBase(next,false);
+ const installed=!same&&await installPrivateBaseLocked(next,false);
  if(same||installed){try{await teamKeyDB('readwrite',secret);}catch{toast('Cadastro disponível. Para futuras atualizações, reative o acesso em Gestão.');}if(installed){location.reload();return;}}
  activationMessage=same?'Cadastro já configurado.':'Atualização cancelada.';if(same){toast('Cadastro ativo.');document.querySelector('dialog:modal')?.close();}
  }catch(error){activationMessage=error.message||'Não foi possível ativar o cadastro.';toast(activationMessage);}
@@ -2386,7 +2424,7 @@ async function recoverTeamAccess(){
   const next=await readTeamBase(secret);
   // Não substituir uma base criada por outra aba durante a leitura assíncrona.
   if(localStorage.getItem(LOCAL_BASE_KEY)!==null){teamRecoveryState='external';activationMessage='Cadastro disponível em outra aba. Reabra o aplicativo.';return false;}
-  if(installPrivateBase(next,false,true)){teamRecoveryState='restored';location.reload();return true;}
+  if(await installPrivateBaseLocked(next,false,true)){teamRecoveryState='restored';location.reload();return true;}
   return false;
  }catch(error){teamRecoveryState='unavailable';activationMessage='Não foi possível recuperar o acesso salvo. '+(!navigator.onLine?'Conecte-se à internet e tente novamente.':'Tente novamente ou use o código da equipe.');return false;}
  finally{activationBusy=false;if(active==='home')homeView();window.dispatchEvent(new Event('schmidt-base-status'));if(new URLSearchParams(location.hash.slice(1)).has('ativar'))activateTeam();}
@@ -2514,7 +2552,14 @@ const previousPaint=paintFlow;paintFlow=function(){previousPaint();syncView();};
 syncView();if(active==='home')homeView();
 })();
 </script><script id="grafico-responsivo">
-(()=>{let previous=0,frame=0;const resize=()=>{if(step!==3||active!=='test')return;const w=Math.round(v92Chart.clientWidth);if(w<100||w===previous)return;previous=w;cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(step===3&&active==='test')drawProfile7(calc(d));});};if('ResizeObserver' in window)new ResizeObserver(resize).observe(v92Chart);else window.addEventListener('resize',resize);})();
+// Redimensiona somente se a largura realmente renderizada estiver desatualizada.
+let profileResizeFrame=0;
+function profileNeedsResize(){return step===3&&active==='test'&&v92Chart.clientWidth>=100&&Math.round(v92Chart.clientWidth)!==plot121.width&&v92Chart.querySelector('svg.p121-svg');}
+function scheduleProfileResize(force=false){
+ if(profileResizeFrame||(!force&&!profileNeedsResize()))return;
+ profileResizeFrame=requestAnimationFrame(()=>{profileResizeFrame=0;if(profileNeedsResize())drawProfile7(calc(d));});
+}
+(()=>{const resize=()=>scheduleProfileResize();if('ResizeObserver' in window)new ResizeObserver(resize).observe(v92Chart);else window.addEventListener('resize',resize);})();
 </script><script id="analise-transversal-controller">
 // Ordem descritiva dos desvios medidos; não classifica perfil isolado.
 function priorityMeasuredRows(rows,tolerance,single){
@@ -3121,8 +3166,8 @@ analysisMedia.addEventListener?.('change',()=>{paintResultAnalysis();if(active==
  function syncResultHeading(){if(active!=='test'||step!==3)return;resultHead.classList.toggle('workspace-context-repeated',Boolean(resultContext?.textContent?.trim()));}
  const beforeResultHeading=fieldRenderResult;fieldRenderResult=function(){beforeResultHeading();syncResultHeading();};
  const beforeResultTab=tab;tab=function(x){beforeResultTab(x);syncResultHeading();};
- function syncInvestigation(){investigationBox.hidden=!analysisNodes.some(node=>!node.hidden);const r=calc(d),outside=priorityMeasuredRows(r.rows,r.tol,d.mode==='single').length;investigationHint.textContent=outside?outside+' bandeja'+(outside===1?' fora':'s fora')+' da tolerância · simetria e dispersão':'Simetria e dispersão das medições';}
- const beforeInvestigationDraw=drawProfile7;drawProfile7=function(r){beforeInvestigationDraw(r);syncInvestigation();};
+ function syncInvestigation(r=calc(d)){investigationBox.hidden=!analysisNodes.some(node=>!node.hidden);const outside=priorityMeasuredRows(r.rows,r.tol,d.mode==='single').length;investigationHint.textContent=outside?outside+' bandeja'+(outside===1?' fora':'s fora')+' da tolerância · simetria e dispersão':'Simetria e dispersão das medições';}
+ const beforeInvestigationDraw=drawProfile7;drawProfile7=function(r){beforeInvestigationDraw(r);syncInvestigation(r);};
  const beforeInvestigationLoad=load;load=function(o){chooseResultAnalysis('distribution');$('studioEvidence').open=false;investigationBox.open=false;v10CompareGraph.open=false;for(const node of analysisNodes)node.open=false;beforeInvestigationLoad(o);};
  syncResultHeading();syncInvestigation();
 })();
