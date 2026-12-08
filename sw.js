@@ -1,5 +1,5 @@
-const RELEASE="c7137463f32160e1";
-const HASHES={"index.html":"48d3addb5a66909a023e0f6e7ec1513f4489a532fb2c48d5c3f8c0673aebdc63","app.webmanifest":"8ecc21f3c08e2e9f7904e6ceae68ede8d2b59deb06cfbd1ae844eb86d3a8c240","icone-192.png":"f320c4154a3cb805e5e4a3e5d34a83ea6cc957c5cdef80e5dbafb6649cec2465","icone-512.png":"c75c1117a11ef9a0c041b26c0d0bc3746bfe6b4438053d6c9bbb6ceaee97f0da","cadastro.protegido.json":"5adee3acb0611d76ae2b7ef507e05c4088f4c3bb0964f80289f205f584131935"};
+const RELEASE="07bdc9f9a6c87d21";
+const HASHES={"index.html":"fe1375f7ab5f1ebdafda62938c506fab2e31890534544b679589722bfa356cc2","app.webmanifest":"8ecc21f3c08e2e9f7904e6ceae68ede8d2b59deb06cfbd1ae844eb86d3a8c240","icone-192.png":"f320c4154a3cb805e5e4a3e5d34a83ea6cc957c5cdef80e5dbafb6649cec2465","icone-512.png":"c75c1117a11ef9a0c041b26c0d0bc3746bfe6b4438053d6c9bbb6ceaee97f0da","cadastro.protegido.json":"5adee3acb0611d76ae2b7ef507e05c4088f4c3bb0964f80289f205f584131935"};
 const PREFIX='schmidt-afericao:'+self.registration.scope+':';
 const CACHE=PREFIX+RELEASE;
 const absolute=path=>new URL(path,self.registration.scope).href;
