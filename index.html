@@ -366,14 +366,14 @@ main{max-width:1240px!important;padding:18px 18px 36px!important}
 .schmidt-studio main{padding-top:16px!important}
 .schmidt-studio :is(h1,h2,h3){font-family:system-ui,sans-serif;letter-spacing:-.035em!important;color:var(--ui-ink);line-height:1.2}
 .schmidt-studio :is(.muted,.campo-manage-intro){color:var(--ui-muted)!important}
-.schmidt-studio button:not(:disabled),.schmidt-studio summary{transition:background-color 140ms,color 140ms,border-color 140ms,box-shadow 140ms}
+.schmidt-studio button:not(:disabled),.schmidt-studio summary{transition:background-color 140ms,color 140ms,border-color 140ms}
 .schmidt-studio :is(button,summary,select,input,textarea):focus-visible{outline:2px solid var(--ui-focus)!important;outline-offset:2px!important;scroll-margin-bottom:100px}
 .schmidt-studio button.primary,.schmidt-studio #nextStep:not(:disabled){background:var(--ui-accent)!important;border-color:var(--ui-accent)!important;color:#fff!important;font-weight:700!important}
 .schmidt-studio #testPage .panel[data-screen]:not(.v8-empty-panel){border:0!important;box-shadow:var(--ui-shadow)!important;border-radius:var(--ui-r)!important;padding:16px!important;margin-bottom:12px!important}
 .schmidt-studio #testPage #flow{padding:0 0 5px!important}
 .schmidt-studio #testPage input:not([type=checkbox]):not([type=range]),.schmidt-studio #testPage select,.schmidt-studio #dashboardPage select,.schmidt-studio #historyPage input,.schmidt-studio #historyPage select{border-color:#bbcfc4!important;border-radius:9px!important;min-height:48px!important;font-size:14px!important}
 .schmidt-studio #testPage label{font-size:12.5px!important;font-weight:600}
-.schmidt-studio #testPage #fieldWeightInput{font-size:clamp(32px,7vw,48px)!important;min-height:86px!important;background:white!important;color:var(--ui-deep)!important;border:2px solid #8eb8a6!important}
+.schmidt-studio #testPage #fieldWeightInput{font-size:clamp(32px,7vw,48px)!important;min-height:76px!important;background:white!important;color:var(--ui-deep)!important;border:2px solid #8eb8a6!important}
 .schmidt-studio .operational-check{border:0!important;border-radius:10px!important;background:#e3eee8!important;box-shadow:none!important}
 .schmidt-studio .field-weight-actions button{min-height:50px!important}
 .schmidt-studio #testPage .field-outcome{margin:3px 0 6px!important;font-size:clamp(24px,5.4vw,34px)!important;line-height:1.14!important}
@@ -400,9 +400,7 @@ main{max-width:1240px!important;padding:18px 18px 36px!important}
 .schmidt-studio .ia-analysis-views button{min-height:44px!important;border:0!important;border-radius:8px!important;font-size:12px!important;background:transparent!important;color:var(--ui-muted)!important}
 .schmidt-studio .ia-analysis-views button.chosen{background:#fff!important;color:var(--ui-accent)!important;box-shadow:0 2px 5px #142b2715!important}
 .schmidt-studio :is(.v10-cycle,.v9-history-row){box-shadow:none!important;border:1px solid var(--ui-border)!important;border-radius:12px!important;background:#fff!important}
-@media(min-width:1080px){.schmidt-studio .campo-workspace{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)!important;gap:20px!important}.schmidt-studio .campo-followup{min-height:190px!important}.schmidt-studio .campo-home-actions .v9-tile{min-height:125px!important}}
-@media(max-width:767px) and (orientation:portrait){.schmidt-studio #testPage .panel[data-screen]:not(.v8-empty-panel){padding:12px!important}.schmidt-studio :is(#dashboardPage,#historyPage)>.panel{padding:14px!important}}
-@media(max-width:360px){.schmidt-studio .campo-home-actions .v9-tile{padding:11px!important}.schmidt-studio .campo-followup{padding:13px!important}}
+@media(max-width:767px) and (orientation:portrait){.schmidt-studio #testPage .panel[data-screen]:not(.v8-empty-panel){padding:9px!important;margin-bottom:8px!important}.schmidt-studio :is(#dashboardPage,#historyPage)>.panel{padding:14px!important}}
 @media(prefers-reduced-motion:reduce){.schmidt-studio :is(button,summary){transition:none!important;animation:none!important}}
 @media print{.schmidt-studio :is(.studio-evidence,.studio-supplement){border:0!important}.schmidt-studio .studio-scope,.schmidt-studio :is(.studio-evidence,.studio-supplement)>summary{display:none!important}}
 
@@ -504,8 +502,8 @@ main{max-width:1240px!important;padding:18px 18px 36px!important}
 .schmidt-studio .workbench-home .field-intro p{font-size:14px!important;margin:0!important;color:var(--workspace-sub)!important}
 .schmidt-studio .workbench-home .campo-status{padding:8px 0 12px!important;margin:4px 0 12px!important;border-bottom:1px solid var(--workspace-line);gap:5px 12px!important}
 .schmidt-studio .workbench-home .campo-status span{font-size:11px!important}
-.schmidt-studio .workbench-home .campo-workspace{gap:12px!important;align-items:start}
-.schmidt-studio .workbench-home :is(.campo-work-primary,.campo-work-secondary){min-width:0}
+.schmidt-studio .workbench-home .campo-workspace{gap:8px!important;align-items:start}
+.schmidt-studio .workbench-home :is(.campo-work-primary,.campo-work-secondary){display:grid;gap:6px;min-width:0;align-content:start}
 .schmidt-studio .workbench-home .v10-start{background:var(--workspace-green)!important;border:0!important;border-radius:12px!important;padding:16px!important;min-height:108px!important;color:white!important;gap:5px!important;text-align:left!important}
 .schmidt-studio .workbench-home .v10-start>small:first-child{color:#d0e3d5!important;font-size:10px!important;letter-spacing:.1em!important;font-weight:700}
 .schmidt-studio .workbench-home .v10-start>span{color:white!important;font-size:clamp(25px,4vw,34px)!important;letter-spacing:-.04em!important}
@@ -513,20 +511,20 @@ main{max-width:1240px!important;padding:18px 18px 36px!important}
 .schmidt-studio .workbench-home .v10-track{background:#527465!important}
 .schmidt-studio .workbench-home .v10-track i{background:#d7eadf!important}
 .schmidt-studio .workbench-home .workbench-label{font-size:14px!important;font-weight:700!important;margin:20px 0 8px!important;color:var(--workspace-ink)!important}
-.workbench-home .campo-home-actions{border:0!important;border-radius:0!important;margin:0!important;background:transparent!important;overflow:visible;gap:6px!important}
-.workbench-home .campo-home-actions .v9-tile{padding:10px!important;min-height:80px!important;background:white!important;border-radius:12px!important}
+.workbench-home .campo-home-actions{border:1px solid var(--workspace-line)!important;border-radius:12px!important;margin:0!important;background:white!important;overflow:hidden;gap:1px!important}
+.workbench-home .campo-home-actions .v9-tile{padding:10px!important;min-height:80px!important;background:#f6f9f6!important;border-radius:0!important}
 .workbench-home .campo-home-actions .campo-card-value{font-size:30px!important;color:var(--workspace-green)!important}
-.workbench-home .campo-followup{background:white!important;border:1px solid var(--workspace-line)!important;border-radius:12px!important;padding:12px!important;box-shadow:none!important;min-height:0!important;margin-top:10px}
+.workbench-home .campo-followup{background:white!important;border:1px solid var(--workspace-line)!important;border-radius:12px!important;padding:12px!important;box-shadow:none!important;min-height:0!important;margin:0}
 .workbench-home .campo-followup h2{font-size:17px!important;letter-spacing:-.025em!important}
 .workbench-home .campo-followup .v10-home-row{border-top:1px solid var(--workspace-line)!important}
 .workbench-home .campo-followup .v10-small{background:#e8f0ea!important;color:var(--workspace-green)!important;border:0!important}
-.schmidt-studio .workbench-home .workbench-guide{margin-top:14px!important;background:transparent!important}
+.schmidt-studio .workbench-home .workbench-guide{margin:2px 0!important;background:transparent!important}
 .schmidt-studio .workbench-home .workbench-access{background:white!important;box-shadow:none!important;border:1px solid var(--workspace-line)!important;border-radius:16px!important;padding:20px!important;max-width:520px;margin:0 auto 14px!important}
 .schmidt-studio .workbench-home .workbench-access h2{font-size:22px!important;margin:0 0 8px!important}
 .schmidt-studio .workbench-home .workbench-access input{height:50px!important;border:1px solid #b6c7be!important;border-radius:10px!important;font-size:16px!important}
 .schmidt-studio .workbench-access-help{font-size:12px;color:var(--workspace-sub);line-height:1.5;margin:10px 0 4px}
 @media(min-width:1080px){.schmidt-studio .workbench-home .campo-workspace{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important}.workbench-home .campo-home-actions .v9-tile{min-height:108px!important}.workbench-home .campo-followup{padding:20px!important}}
-@media(max-width:767px){.schmidt-studio .workbench-home .campo-workspace{gap:16px!important}.schmidt-studio .workbench-home .workbench-label{margin-top:15px!important}.workbench-home .campo-home-actions .v9-tile{min-height:88px!important}.schmidt-studio .workbench-home .campo-status{margin-bottom:8px!important}}
+@media(max-width:767px){.workbench-home .campo-home-actions .v9-tile{min-height:88px!important}.schmidt-studio .workbench-home .campo-status{margin-bottom:8px!important}}
 @media(max-width:360px){.workbench-home .campo-home-actions .v9-tile{padding:10px!important}}
 </style><style id="workspace-global-style">
 /* Workspace — navegação, composição e componentes proprietários. Sem dependência
@@ -542,8 +540,9 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio .workspace-nav button:focus-visible{outline:2px solid var(--workspace-green);outline-offset:-2px}
 .workspace-nav-caption,.workspace-nav-foot{display:none}
 @media(max-width:767px) and (orientation:portrait){
+ html:has(body.schmidt-studio:not([data-campo-view=test])){scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
  body.schmidt-studio:not([data-campo-view=test]) main{padding:12px 14px calc(88px + env(safe-area-inset-bottom,0px))!important}
- body.schmidt-studio:not([data-campo-view=test]) .workspace-nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;width:100%;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--workspace-line);border-radius:0;background:#fff;color:var(--workspace-ink);box-shadow:none}
+ body.schmidt-studio:not([data-campo-view=test]) .workspace-nav{position:fixed;inset:auto 8px 0;margin:0;width:auto;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;background:#fff;color:var(--workspace-ink);box-shadow:0 -3px 14px #153d3220}
  .schmidt-studio .workspace-nav button[data-tab]{color:#53645c}
  .schmidt-studio .workspace-nav button[data-tab].active{background:#153d32;color:white;box-shadow:none}.workspace-nav button.active .campo-nav-icon{stroke-width:2.5}
  body.schmidt-studio[data-campo-view=test] .workspace-nav{display:none}
@@ -560,7 +559,7 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio .workspace-page-title h2{font-size:clamp(25px,4vw,34px);line-height:1.1;margin:0;color:var(--workspace-ink)}
 .schmidt-studio .workspace-page-title p{margin:5px 0 0;color:var(--workspace-sub);font-size:13px;line-height:1.4}
 .workspace-overview,.workspace-history-board,.workspace-board-pane{display:grid;gap:10px;min-width:0;align-items:start}
-.workspace-overview .workspace-filter-panel{padding:8px 12px;border:1px solid var(--workspace-line);border-radius:var(--workspace-radius);background:var(--workspace-paper);min-width:0}
+.workspace-overview .workspace-filter-panel{padding:8px 10px;border:1px solid var(--workspace-line);border-radius:var(--workspace-radius);background:var(--workspace-paper);min-width:0}
 .workspace-filter-panel h3{font-size:14px;margin:0 0 10px}
 .workspace-filter-panel .grid{gap:8px}
 .workspace-filter-panel label{font-size:12px;font-weight:650;color:var(--workspace-sub)}
@@ -570,10 +569,9 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .workspace-section-head{display:flex;align-items:center;gap:10px;margin:8px 0;color:var(--workspace-ink);font-size:15px;font-weight:750}
 .schmidt-studio .workspace-analysis-nav{display:flex;gap:4px;overflow-x:auto;padding:4px;margin:0 0 8px;border:1px solid var(--workspace-line);border-radius:11px;background:#e8eee9}
 .schmidt-studio .workspace-analysis-nav button{flex:1 0 auto;min-height:44px;white-space:nowrap}
-.workspace-history-toolbar{display:grid;gap:6px;padding:10px;border:1px solid var(--workspace-line);border-radius:var(--workspace-radius);background:#eaf0ea;min-width:0}
+.workspace-history-toolbar{display:grid;gap:6px;padding:8px;border:1px solid var(--workspace-line);border-radius:var(--workspace-radius);background:var(--workspace-paper);min-width:0}
 .workspace-history-toolbar .g2{gap:8px}
-.workspace-history-toolbar .v10-history-tools{margin:0!important}
-.workspace-history-toolbar .v10-history-summary{padding:0!important;margin:0!important}
+.workspace-history-toolbar :is(.v10-history-tools,.v10-history-summary){margin:0!important}.workspace-history-toolbar .v10-history-summary{padding:0!important}
 .workspace-history-toolbar input{min-width:0}.workspace-history-toolbar .field-switch{margin:0}#workspaceHistoryResults{gap:6px}
 .schmidt-studio .workspace-management .campo-management-grid{display:block;gap:0;background:transparent;border:0;border-radius:0;overflow:visible}
 .schmidt-studio .workspace-management .campo-management-section{padding:16px!important;border-radius:var(--workspace-radius)!important;box-shadow:none!important;border:1px solid var(--workspace-line)!important;background:white}
@@ -599,14 +597,13 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 @media print{.schmidt-studio #testPage:has([data-screen=result]:not(.step-hide)){padding-bottom:0}}
 .schmidt-studio #testPage .workspace-form-panel:not(.v8-empty-panel){border:1px solid var(--workspace-line)!important;box-shadow:none!important;border-radius:12px!important}
 .schmidt-studio #testPage .workspace-form-panel label{font-size:12px!important;color:var(--workspace-sub);font-weight:650}
-.schmidt-studio #testPage .workspace-form-panel input:not([type=checkbox]):not([type=range]),.schmidt-studio #testPage .workspace-form-panel select{border:1px solid #bfcec3!important;border-radius:8px!important;min-height:48px!important;font-size:16px!important}
-.schmidt-studio #testPage .workspace-plot:not(.field-chart-full) .station-plot-workspace{padding:4px;background:#f0f5f1;outline:1px solid var(--workspace-line);outline-offset:-1px;border-radius:14px}
+.schmidt-studio #testPage .workspace-form-panel input:not([type=checkbox]):not([type=range]),.schmidt-studio #testPage .workspace-form-panel select{border:1px solid #bfcec3!important;border-radius:8px!important;min-height:44px!important;font-size:16px!important}
+.schmidt-studio #testPage .workspace-plot:not(.field-chart-full) .station-plot-workspace{padding:4px;background:white;border:1px solid var(--workspace-line);border-radius:14px}
 .schmidt-studio #testPage .workspace-plot:not(.field-chart-full) .plot-display-settings{margin:8px 0!important}
 .schmidt-studio #testPage .workspace-plot .plot-display-settings summary{font-weight:700}
 @media(min-width:1280px){.workspace-history-board{grid-template-columns:minmax(224px,1fr) minmax(0,2.7fr)}.workspace-history-toolbar .g2{grid-template-columns:1fr}}
 @media(max-width:360px){body.schmidt-studio:not([data-campo-view=test]) main{padding-inline:10px!important}}
 @media print{.workspace-nav,.workspace-header-context,.workspace-section-head{display:none!important}.workspace-overview{display:block!important}.workspace-plot .station-plot-workspace{border:0!important;padding:0!important}}
-
 .workspace-nav-label{display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;min-width:0}
 .workspace-nav-label #historyCount{font-size:10px;line-height:1.1;margin:0!important;white-space:nowrap}
 @media(max-width:520px), (min-width:1080px){
@@ -615,11 +612,10 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  .schmidt-studio #testPage .workspace-form-panel :is(.v8-plan-grid,.v8-id-grid) select{width:100%!important;max-width:100%!important}
 }
 @media(max-width:360px){.schmidt-studio .workspace-nav button[data-tab]{font-size:10.5px}.workspace-nav-label #historyCount{font-size:9px}}
-
 /* Distribuição e análise: componentes com geometria própria, substituem regras
    específicas de indicadores do motor e do studio. */
-.schmidt-studio #motorDashboard .motor-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px!important;background:transparent!important;border:0;border-radius:0;overflow:visible}
-.schmidt-studio #motorDashboard .station-kpi{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:3px;min-width:0;min-height:94px!important;border:1px solid var(--workspace-line)!important;border-radius:10px!important;background:white!important;box-shadow:inset 0 3px var(--metric-color)!important;padding:12px 8px!important;text-align:left}
+.schmidt-studio #motorDashboard .motor-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px!important;background:var(--workspace-line)!important;border:1px solid var(--workspace-line);border-radius:12px;overflow:hidden}
+.schmidt-studio #motorDashboard .station-kpi{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:3px;min-width:0;min-height:88px!important;border:0!important;border-radius:0!important;background:white!important;box-shadow:inset 0 3px var(--metric-color)!important;padding:10px 8px!important;text-align:left}
 .schmidt-studio #motorDashboard .station-kpi small{font-size:11px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;color:var(--workspace-sub)}
 .schmidt-studio #motorDashboard .station-kpi strong{color:var(--metric-color);font-size:clamp(28px,4vw,42px)!important;font-weight:750;line-height:1.05;font-variant-numeric:tabular-nums}
 .schmidt-studio #motorDashboard .station-kpi[aria-pressed=true]{background:#e2eee5!important;box-shadow:inset 0 4px var(--metric-color)!important}
@@ -635,8 +631,7 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .workspace-filter-panel>summary{display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;min-height:44px;list-style:none}
 .workspace-filter-panel>summary:after{content:'+';font-size:20px;color:var(--workspace-green)}
 .workspace-filter-panel[open]>summary:after{content:'−'}
-.workspace-filter-summary strong{font-size:14px}
-.workspace-filter-summary small{margin-left:auto;font-size:11px;color:var(--workspace-sub)}
+.workspace-filter-summary strong{font-size:14px}.workspace-filter-summary small{margin-left:auto;font-size:11px;color:var(--workspace-sub)}
 .workspace-filter-panel[open]>summary{margin-bottom:8px;border-bottom:1px solid var(--workspace-line)}
 .schmidt-studio .workspace-plot .p121-svg .p121-selected .p121-mark{stroke:#172d25!important;stroke-width:3!important}
 .schmidt-studio .workspace-plot .p121-svg [data-layer=grid]{stroke:#d9e4dc}
@@ -645,7 +640,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .workspace-deviation-rail:not([hidden]){display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,transparent calc(var(--marker) - 1px),currentColor 0 calc(var(--marker) + 1px),transparent 0),linear-gradient(90deg,#dfe5e0 var(--low),#a3c8ad 0 var(--high),#dfe5e0 0)}
 @media(max-width:360px){.schmidt-studio #motorDashboard .station-kpi{padding:9px 6px!important}.workspace-cross-counts small{font-size:9px}}
 @media print{.workspace-filter-summary:after{display:none!important}}
-
 .workspace-filter-chips:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .workspace-filter-chip{max-width:100%;min-height:44px;border:1px solid var(--workspace-line)!important;background:var(--workspace-paper)!important;color:var(--workspace-green)!important;border-radius:8px!important;white-space:normal;overflow-wrap:anywhere;font-size:12px!important;text-align:left}
 .schmidt-studio .quality-overview-panel{display:grid;gap:10px;min-width:0;padding:12px;border:1px solid var(--workspace-line);border-radius:var(--workspace-radius);background:white}
@@ -664,7 +658,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  .schmidt-studio .quality-investigation .station-cross-chart>:is(.station-cross-legend,.studio-analysis-axis,.ops-pager),.schmidt-studio .quality-investigation .station-cross-chart>p{grid-column:1/-1}
 }
 @media print{.workspace-filter-chips,.workspace-dashboard-switch{display:none!important}}
-
 .schmidt-studio .quality-period-comparison{grid-column:1/-1;display:grid;gap:8px;padding:12px;border:1px solid var(--workspace-line);border-radius:10px;background:#f6f8f5;min-width:0}
 .schmidt-studio .quality-period-chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 .schmidt-studio .quality-period-item{min-width:0;display:grid;gap:4px}
@@ -673,7 +666,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio .quality-period-track{height:9px;background:#d9e1db;border-radius:4px;overflow:hidden}
 .schmidt-studio .quality-period-track span{display:block;height:100%;background:#94691e}
 .schmidt-studio .quality-period-delta{font-weight:650;color:var(--workspace-ink)}
-
 .schmidt-studio .workspace-history-reset:not([hidden]),.schmidt-studio .workspace-management-back{min-height:44px;background:var(--workspace-paper)!important;color:var(--workspace-green)!important;border:1px solid var(--workspace-line)!important;border-radius:8px!important;font-size:13px!important}
 .schmidt-studio .workspace-management-back{margin:0 0 10px}
 .schmidt-studio #historyPage .v10-cycle-actions button{background:#f1f5f2!important;color:var(--workspace-green)!important}
@@ -686,7 +678,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  #workspaceHistoryResults :is(.v10-cycle-list,#historyList)>p{grid-column:1/-1}
 }
 @media print{.workspace-management-back,.workspace-history-reset{display:none!important}}
-
 /* Estação de pesagem: navegação pela coleta sem mover a página ou criar novos inputs técnicos. */
 .schmidt-studio .field-review-actions:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
 .schmidt-studio .field-review-actions button{min-height:48px}
@@ -697,14 +688,11 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio .quality-scope-details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:650}
 .schmidt-studio .quality-scope-details summary:after{content:'+';margin-left:auto;font-size:18px}
 .schmidt-studio .quality-scope-details[open] summary:after{content:'−'}
-
 /* Contexto do trabalho atual: não adiciona contêineres decorativos ao painel inicial. */
-.workspace-home-summary{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin:12px 0 6px}
+.workspace-home-summary{display:flex;align-items:baseline;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin:0}
 .workspace-home-summary .workbench-label{margin:0!important}
 .workspace-home-today{font-size:12px;color:var(--workspace-sub);font-variant-numeric:tabular-nums}
-
 .schmidt-studio .field-ideal{font-size:13px;font-weight:650;color:var(--workspace-sub);margin:6px 0 8px}
-
 /* Evolução temporal: visão alternativa, não uma nova pilha de cartões. */
 .schmidt-studio .quality-overview-modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:#e8eee9;border-radius:10px}
 .schmidt-studio .quality-overview-modes button{min-height:48px;min-width:0;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--workspace-sub);font-weight:650}
@@ -727,7 +715,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio .quality-trend-value strong{font-size:26px;font-variant-numeric:tabular-nums;color:var(--workspace-green)}
 .schmidt-studio .quality-trend-nav:not([hidden]){display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
 .schmidt-studio :is(.quality-trend-nav,.quality-trend-inspector) button{min-height:48px;min-width:0}
-
 /* Controles de revisão pertencem à estação, não ao estilo genérico de links. */
 /* Contrato único de ações introduzidas no workspace. Variantes abaixo só mudam disposição. */
 .schmidt-studio .workspace-action{min-width:0;min-height:48px;border:1px solid var(--workspace-line);border-radius:8px;background:var(--workspace-paper);color:var(--workspace-green);font-weight:650;padding:8px 12px}
@@ -738,7 +725,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  .schmidt-studio :is(.workspace-action,.quality-overview-mode):focus-visible{outline:2px solid var(--workspace-green);outline-offset:2px}
 .schmidt-studio .quality-overview-mode[aria-pressed=true]{border-color:#a8bdad}
 .schmidt-studio .quality-trend-nav .quality-trend-action:disabled{opacity:.55}
-
 /* Coleta real: visão completa das 7–15 bandejas, sem alterar o motor ou o limite histórico. */
 .schmidt-studio .field-tray-strip.field-operational-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:5px;overflow:visible;padding:3px 0;margin-bottom:10px}
 @media(max-width:767px){.schmidt-studio .field-tray-strip.field-operational-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -748,7 +734,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio .field-tray-strip:not(.field-operational-grid) .field-tray-mass{display:none}
 .schmidt-studio .field-count-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;grid-column:1/-1;margin:0 0 4px}
 .schmidt-studio .field-count-choice{padding:4px}
-
 /* Navegação local do resultado e leitura quantitativa do mapa compacto. */
 .schmidt-studio .workspace-result-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:4px 0 6px;background:#e2eee5;border-radius:9px;padding:3px}
 .schmidt-studio .workspace-result-jump{padding:5px;border-color:transparent}
@@ -759,7 +744,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio .plot-map-value{font-size:10px;color:inherit;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 @media(max-width:767px){.schmidt-studio .plot-map-operational{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media print{.workspace-result-jumps{display:none}}
-
 /* Estação analítica recolhível: resumo operacional primeiro, investigação sob demanda. */
 .schmidt-studio .workspace-context-repeated{display:none}
 .workspace-result-investigation{border:1px solid var(--workspace-line);border-radius:10px;padding:0 12px;margin:10px 0;background:var(--workspace-paper)}
@@ -770,12 +754,10 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .workspace-result-investigation[open]>summary:after{content:'−'}
 .workspace-result-investigation>details{margin:0;padding:10px 0;border-top:1px solid var(--workspace-line)}
 @media print{.workspace-result-investigation{border:0;padding:0}.workspace-result-investigation>summary:after{display:none}}
-
 /* Entrada antes do mapa: a área de digitação permanece próxima ao topo em 7–15 bandejas. */
 .schmidt-studio .field-overview-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 5px}
 .schmidt-studio .field-overview-head strong{font-size:13px;color:var(--workspace-ink)}
 .schmidt-studio .field-overview-head small{font-size:11px;color:var(--workspace-sub);font-variant-numeric:tabular-nums}
-
 /* Reteste: escala divergente quantitativa e contexto documental, sem novo cálculo agronômico. */
 .retest-difference-list{display:grid;gap:5px}
 .retest-difference-label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:baseline;text-align:left;font-size:12px;font-variant-numeric:tabular-nums}
@@ -786,7 +768,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .retest-decrease{background:#9b6b35}.retest-increase{background:#36756c}
 .retest-context-row{display:grid;gap:3px;padding:8px 0;border-bottom:1px solid var(--workspace-line);font-size:13px;overflow-wrap:anywhere}
 .retest-context-row small{color:var(--workspace-sub)}
-
 /* Parecer: evidência medida, referência e estado lado a lado. */
 .quality-evidence{display:grid;border:1px solid var(--workspace-line);border-radius:10px;background:#fff;overflow:hidden;margin:10px 0}
 .quality-evidence-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px 12px;border-bottom:1px solid var(--workspace-line);border-left:3px solid #829489}
@@ -798,7 +779,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .quality-evidence-label small,.quality-evidence-values small{font-size:11px;color:var(--workspace-sub)}
 .quality-evidence-values{text-align:right}
 .quality-evidence-values b{font-size:18px;color:var(--workspace-ink);font-variant-numeric:tabular-nums}
-
 /* Referências junto às medidas: limites por teste, não uma faixa global presumida. */
 .schmidt-studio .quality-trend-svg .trend-limit{stroke:#94691e;stroke-width:2;stroke-dasharray:3 2;pointer-events:none}
 .quality-trend-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:4px 8px;font-size:11px;color:var(--workspace-sub)}
@@ -806,7 +786,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .trend-legend-value:before{content:'';width:8px;height:8px;background:var(--workspace-green);border-radius:50%}
 .trend-legend-limit:before{content:'';width:18px;border-top:2px dashed #94691e}
 .workspace-profile-legend{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;padding:4px 8px 6px;font-size:11px;color:var(--workspace-sub)}
-
 /* Uma análise por vez no telefone: os nós, eventos e dados continuam os mesmos. */
 @media screen and (max-width:767px) and (orientation:portrait){
  .schmidt-studio [data-workspace-analysis] .workspace-result-jumps{position:sticky;top:0;z-index:12;background:var(--workspace-paper);padding:4px 0;border-bottom:1px solid var(--workspace-line)}
@@ -817,11 +796,10 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  .schmidt-studio [data-workspace-analysis] #studioEvidence,
  .schmidt-studio [data-workspace-analysis] #workspaceRetestComparison{scroll-margin-top:68px}
 }
-
 /* O dashboard usa as mesmas projeções e filtros em duas áreas operacionais. */
 @media (max-width:560px){.schmidt-studio .workspace-analysis-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.schmidt-studio .workspace-analysis-nav button{min-width:0;white-space:normal;overflow-wrap:anywhere}}
 @media screen{
- .workspace-analysis-header{background:#153d32;border-radius:var(--workspace-radius);padding:14px;display:grid;gap:8px}
+ .workspace-analysis-header{background:#153d32;border-radius:var(--workspace-radius);padding:12px;display:grid;gap:6px}
  .schmidt-studio .workspace-analysis-header .workspace-page-title{margin:0}
  .schmidt-studio .workspace-analysis-header .workspace-page-title h2{color:white}
  .schmidt-studio .workspace-analysis-header .workspace-page-title p{color:#dcebe1}
@@ -833,7 +811,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  .schmidt-studio #dashboardPage[data-workspace-dashboard=overview] .workspace-investigation,
  .schmidt-studio #dashboardPage[data-workspace-dashboard=investigation] #workspaceAnalysisContent{display:none}
 }
-
 /* Ciclo 1: controles existentes, sem elevar a especificidade com novas prioridades. */
 .workspace-quick-caption{font-size:12px;font-weight:650;color:var(--workspace-sub);margin:6px 0}
 #workspaceQuickCount{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 10px}
@@ -842,20 +819,16 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .workspace-regulation-suggestion{display:grid;gap:6px;margin:8px 0}
 .workspace-regulation-suggestion[hidden],.workspace-quick-action[hidden]{display:none}
 .workspace-quick-action{color:var(--workspace-ink);font-size:13px;line-height:1.4;margin:4px 0 8px}
-
 /* Prioridade ao perfil medido, mantendo todos os controles e suas ações no mesmo gráfico. */
 .workspace-chart-controls{display:grid;gap:4px;margin:0;padding:4px 0;border-block:1px solid var(--workspace-line)}
 .workspace-chart-controls[hidden],.workspace-result-guide-compact{display:none}
 .workspace-chart-controls :is(.v92-chart-controls,.p121-choice){margin:0;gap:4px}.workspace-chart-controls button{min-height:44px;white-space:normal}
-
 /* Resultado estreito: mesmos controles, mesma informação e alvos de toque. */
 .schmidt-studio #testPage.workspace-narrow-result .field-outcome{font-size:21px!important;margin:2px 0 4px!important}
 .schmidt-studio #testPage.workspace-narrow-result #mainKPIs .kpi{padding:6px 8px!important}
-
 /* Entrada individual primeiro; ações em lote continuam acessíveis e com a mesma semântica. */
 .schmidt-studio .workspace-bulk-actions{display:flex;gap:6px;flex-wrap:wrap}
 .schmidt-studio .workspace-bulk-actions button{min-height:44px}
-
 .schmidt-studio .workspace-mobility{margin:12px 0 16px;padding:16px;border:1px solid var(--workspace-line);border-radius:14px;background:var(--workspace-paper);min-width:0}
 .workspace-mobility-head{display:grid;gap:5px}
 .workspace-mobility-head>small{font-size:10px;font-weight:750;letter-spacing:.08em;color:var(--workspace-green)}
@@ -875,20 +848,17 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio .workspace-transfer-ready[hidden]{display:none}
 .workspace-transfer-status{font-size:13px;line-height:1.5;color:var(--workspace-green);overflow-wrap:anywhere}
 @media(min-width:800px){.workspace-mobility-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-
 .workspace-install-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}
 .workspace-install-home button{min-height:44px;white-space:normal}
 .schmidt-studio .workspace-install-dialog .panel{display:grid;gap:10px}
 .workspace-install-platform{border:1px solid var(--workspace-line);border-radius:10px;padding:12px;display:grid;gap:5px}
 .workspace-install-platform p{margin:0;font-size:13px;line-height:1.5;color:var(--workspace-sub)}
 .schmidt-studio .workspace-install-dialog button[hidden]{display:none}
-
 /* Estação operacional: composição de início e gestão por áreas, sem cópias de controles. */
 .schmidt-studio .workspace-operational-hero{display:grid;overflow:hidden;border-radius:16px;background:#153d32;color:white;padding:8px;margin-top:8px}
 .schmidt-studio .workbench-home .workspace-operational-hero .v10-start{border-radius:12px!important;margin:0!important;min-height:104px!important;padding:12px 46px 12px 14px!important;background:white!important;color:var(--workspace-green)!important;width:100%}
 .schmidt-studio .workbench-home .workspace-operational-hero .v10-start>:is(span,small,i){color:#174c3d!important}.workspace-operational-hero .v10-start>i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e2eee5}
 .schmidt-studio .workbench-home .workspace-operational-hero .campo-status{margin:0!important;padding:5px 4px 2px!important;color:#eef5ef;border-top:1px solid #5b7969;gap:5px 10px!important}.workspace-operational-hero .campo-status i.ready{background:#a8d9b8}
-
 .workspace-operational-metrics .campo-card-value{font-variant-numeric:tabular-nums}
 .schmidt-studio .workspace-management-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#153d32;padding:5px;border-radius:12px;margin:12px 0 8px}
 .schmidt-studio .workspace-management-tabs button{background:transparent;color:#e4efe7;min-height:48px;border:0;box-shadow:none;border-radius:8px!important;font-weight:700;font-size:12px;padding:5px;white-space:normal;overflow-wrap:anywhere}
@@ -896,9 +866,7 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .workspace-management-caption{font-size:13px;color:var(--workspace-sub);margin:8px 0 14px}
 .schmidt-studio .workspace-management :is(.campo-management-section,.workspace-mobility)[hidden]{display:none!important}
 .schmidt-studio .workspace-management .workspace-mobility:not([hidden]){margin:0}
-
 @media print{.workspace-management-tabs{display:none}}
-
 /* Hipóteses mecânicas sob demanda, separadas das medições e da classificação. */
 .schmidt-studio .spreader-investigation-body{display:grid;gap:10px;margin-top:8px;min-width:0}
 .schmidt-studio .spreader-investigation-section{display:grid;gap:8px;padding:12px;border:1px solid var(--workspace-line);border-radius:10px;background:var(--workspace-paper)}
@@ -907,7 +875,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .schmidt-studio :is(.spreader-evidence p,.spreader-checks li){font-size:12px;line-height:1.5;overflow-wrap:anywhere;margin:0}
 .schmidt-studio .spreader-checks{margin:0;padding-left:18px;display:grid;gap:6px}
 .schmidt-studio .spreader-references a{display:block;font-size:12px;padding:9px 0;color:var(--workspace-green);overflow-wrap:anywhere}
-
 /* Operação: três grupos com os controles originais e uma composição adaptativa. */
 .schmidt-studio #testPage .workspace-operation-heading{display:flex;align-items:center;gap:8px;margin:0 0 7px;padding:3px 7px;background:#153d32;border-radius:8px;color:white}
 .schmidt-studio #testPage .workspace-operation-heading h3{margin:0;font-size:15px;line-height:1.35;color:white}
@@ -919,7 +886,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  .schmidt-studio #testPage.workspace-operation-active>:is([data-screen=ident],[data-screen=geo]){grid-column:2}
 }
 @media print{.workspace-operation-heading,.workspace-operation-heading>*{background:none;color:black}}
-
 /* Estação de pesagem: medição e ações em um único grupo, visão geral independente. */
 .schmidt-studio #fieldSequenceBody .workspace-weight-station{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;min-width:0;padding:9px;background:white;border:1px solid #bed1c3;border-radius:16px;box-shadow:inset 0 4px #174c3d}
 .schmidt-studio .workspace-weight-station #fieldWeightLabel{grid-column:1;grid-row:1;margin:0;min-width:0;font-weight:700;color:var(--workspace-ink);line-height:1.3}
@@ -936,7 +902,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  .schmidt-studio #fieldSequenceBody>.field-overview-head{margin:2px 0 0}
  .schmidt-studio #fieldSequenceBody>#fieldTrayStrip.field-operational-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-
 /* Resultado: parecer, contexto e encaminhamento num grupo único; indicadores continuam canônicos. */
 .schmidt-studio #testPage .workspace-decision-summary{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0;border-left:4px solid var(--workspace-green);background:#e2eee5;border-radius:10px;padding:5px 9px;margin:0 0 3px}
 .schmidt-studio .workspace-decision-summary .workspace-quick-action{margin:0 0 3px;overflow-wrap:anywhere}
@@ -950,7 +915,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
  .schmidt-studio .workspace-decision-summary .workspace-quick-action{grid-column:2;grid-row:2}
 }
 @media print{.schmidt-studio #testPage .workspace-decision-summary{display:block;border:0;padding:0;background:none}}
-
 /* Extremos interativos substituem a leitura duplicada, mantendo-a na impressão. */
 .schmidt-studio #workspaceDistribution .plot-quality[data-extreme-layout]{grid-template-columns:repeat(6,minmax(0,1fr))}
 .plot-quality[data-extreme-layout]>.plot-fact{grid-column:span 2}
@@ -962,15 +926,10 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 .workspace-profile-extremes button{display:grid;gap:2px;text-align:left;padding:4px 6px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
 .workspace-profile-extremes strong{font-size:12px;font-variant-numeric:tabular-nums}
 @media print{.workspace-profile-extremes{display:none}.plot-quality[data-extreme-layout]>[data-extreme-summary]{display:block}}
-
 .schmidt-studio #testPage:is(.workspace-narrow-result,.workspace-compact-weigh,.workspace-operation-active) .workflow-top{justify-content:space-between;gap:8px}
-
 .schmidt-studio #testPage:is(.workspace-narrow-result,.workspace-compact-weigh,.workspace-operation-active) .workflow-top .field-back{flex:0 0 auto;min-width:48px}
-
 .schmidt-studio #testPage:is(.workspace-narrow-result,.workspace-compact-weigh,.workspace-operation-active) .workflow-top h2{margin:0}
-
 .retest-summary{display:grid;gap:8px}.retest-meter{display:grid;gap:4px;min-width:0}.retest-meter>div{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#e4e9e5}.retest-meter small{overflow-wrap:anywhere}.retest-measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.retest-measures>div{display:grid;align-content:start;gap:3px;padding:6px;border:1px solid var(--workspace-line);border-radius:8px;min-width:0;overflow-wrap:anywhere}
-
 /* Pares interativos: escala comum e toque de 44px, rolagem interna quando necessária. */
 .workspace-adjacent{display:grid;gap:3px;margin:0;padding:8px 0;border-top:1px solid var(--workspace-line);min-width:0;font-size:12px}
 .workspace-adjacent[hidden],.workspace-adjacent button[hidden]{display:none}
@@ -984,7 +943,6 @@ body.schmidt-studio header{background:#fff!important;border-bottom:1px solid var
 #profileChart g[data-pair-highlight] .p121-mark{stroke:#315f91;stroke-width:2.5}
 .workspace-adjacent-read{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .workspace-adjacent>.workspace-action{min-height:44px;text-align:left;white-space:normal;overflow-wrap:anywhere}
-
 /* Percurso operacional único em início e formulário. */
 .workspace-home-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:9px 4px;color:#eef5ef}
 .workspace-home-stage{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;min-width:0}
@@ -2269,7 +2227,8 @@ drawProfile7=function(r){
  for(const g of groups){g.setAttribute('tabindex','-1');g.setAttribute('aria-pressed','false');}
  function markSelection(i,selected){const g=groupByIndex.get(i);if(g){g.classList.toggle('p121-selected',selected);g.setAttribute('aria-pressed',String(selected));g.setAttribute('tabindex',selected?'0':'-1');}mapButtons.get(i)?.setAttribute('aria-pressed',String(selected));}
  // O inspetor mantém seus controles durante toda a seleção deste perfil.
- let paintedIndex=-1;
+ let paintedIndex=-1,hoverFrame=0,hoverEvent=null;
+ function cancelHover(){if(hoverFrame)cancelAnimationFrame(hoverFrame);hoverFrame=0;hoverEvent=null;}
  const inspectHead=v9El('div','p121-inspect-head'),inspectTitle=v9El('strong'),inspectStatus=v9El('span','studio-tray-status');
  inspectHead.append(inspectTitle,inspectStatus);
  const inspectFacts=v9El('div','p121-facts'),factValues=new Map();let toleranceRail=null;
@@ -2285,7 +2244,7 @@ drawProfile7=function(r){
  previousTray.dataset.direction='prev';nextTray.dataset.direction='next';inspectNav.append(previousTray,inspectPosition,nextTray);
  plotInspect121.replaceChildren(inspectHead,inspectFacts,inspectNav);
  function inspect(i){
-  const a=r.rows[i];if(!a||!finite(values[i])||paintedIndex===i)return;
+  cancelHover();const a=r.rows[i];if(!a||!finite(values[i])||paintedIndex===i)return;
   markSelection(paintedIndex,false);paintedIndex=i;plot121.index=i;markSelection(i,true);
   document.dispatchEvent(new CustomEvent('schmidt:tray-selected',{detail:i}));
   cursor.setAttribute('x1',x(i));cursor.setAttribute('x2',x(i));cursor.setAttribute('visibility','visible');
@@ -2301,9 +2260,10 @@ drawProfile7=function(r){
  groups.forEach(g=>{const i=+g.dataset.tray;g.onclick=()=>inspect(i);g.onfocus=()=>inspect(i);g.onkeydown=e=>{const k=orderByIndex.get(i);if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const target=e.key==='Home'?0:e.key==='End'?groups.length-1:k+(e.key==='ArrowRight'?1:-1);const destination=groups[target];if(destination){selectAt(Number(destination.dataset.tray));destination.focus({preventScroll:true});}}if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect(i);}};});
  function nearest(e){const p=node.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const matrix=node.getScreenCTM();if(!matrix)return;const q=p.matrixTransform(matrix.inverse());if(q.y<T||q.y>B||q.x<L||q.x>R)return;const i=profileNearestIndex(nearestPositions,q.x);if(i>=0)inspect(i);}
  let touchStart=null;node.onpointerdown=e=>{if(e.pointerType!=='mouse')touchStart={id:e.pointerId,x:e.clientX,y:e.clientY};};
- node.onpointermove=e=>{if(e.pointerType==='mouse')nearest(e);};
+ node.onpointermove=e=>{if(e.pointerType!=='mouse')return;hoverEvent=e;if(!hoverFrame)hoverFrame=requestAnimationFrame(()=>{const latest=hoverEvent;hoverFrame=0;hoverEvent=null;if(node.isConnected&&latest&&active==='test'&&step===3&&node.getClientRects().length)nearest(latest);});};
+ node.onpointerleave=cancelHover;
  node.onpointerup=e=>{if(e.pointerType!=='mouse'&&touchStart?.id===e.pointerId&&Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y)<=9)nearest(e);touchStart=null;};
- node.onpointercancel=()=>{touchStart=null;};
+ node.onpointercancel=()=>{touchStart=null;cancelHover();};
  if(signature!==plot121.signature&&!v92Reduce())for(const g of groups){const mark=g.querySelector('.p121-mark');mark.animate([{opacity:.25},{opacity:1}],{duration:240,easing:'ease-out'});}plot121.signature=signature;
  // Mantém os botões do mapa entre redesenhos quando a topologia é a mesma.
  const showMapValues=r.count<=15,focusedMap=plotMapGrid.contains(activeBefore)?Number(activeBefore.dataset.index):null;
@@ -3208,7 +3168,8 @@ function renderSpreaderInvestigation(o,r,expanded=false){
  const paint=()=>{if(!detail.open||body.childElementCount)return;const model=spreaderInvestigation(o,r);
   if(model.status!=='available'){body.append(v9El('p','muted',model.status==='zero'?'Sem produto coletado: conferir alimentação, fluxo e procedimento antes de investigar o perfil.':'Complete e valide a geometria e as pesagens antes da investigação mecânica.'));return;}
   for(const block of model.blocks){const section=v9El('section','spreader-investigation-section');section.dataset.investigation=block.key;section.append(v9El('strong','',block.title));const evidence=v9El('div','spreader-evidence');evidence.append(v9El('small','muted',block.key==='overlap'?'Cenários calculados · não medidos':block.key==='coverage'||block.key==='geometry'||block.key==='scope'?'Limites da avaliação':'Evidências da coleta'));for(const fact of block.evidence)evidence.append(v9El('p','',fact));section.append(evidence,v9El('small','muted','O que conferir · hipóteses, não causas confirmadas'));const list=v9El('ol','spreader-checks');for(const check of block.checks)list.append(v9El('li','',check));section.append(list);body.append(section);}
-  const sources=v9El('details','spreader-references');sources.append(v9El('summary','','Referências técnicas'));for(const [label,url] of [['University of Georgia · Circular 798','https://fieldreport.caes.uga.edu/publications/C798/calibration-of-dry-broadcast-fertilizer-applicators/'],['New Leader · L4000 G4, manual e solução de problemas','https://www.manualslib.com/manual/2623876/New-Leader-L4000-G4.html'],['Stara · Regulagem de distribuidores','https://www.stara.com.br/noticias/dicas-e-conteudos/como-regular-um-distribuidor-agricola-corretamente'],['Ciência Rural · Perfil transversal e regulagem','https://www.scielo.br/j/cr/a/pxcK5RtGGRPpgbGjwJQy6CN/?lang=pt']]){const link=v9El('a','',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';sources.append(link);}body.append(sources);
+  const conditions=v9El('details','spreader-references');conditions.id='spreaderRecordedContext';conditions.append(v9El('summary','','Parâmetros registrados para investigação'));const parameters=[['rpm','Rotação (rpm)'],['vane','Palhetas / ponto de queda'],['feed','Alimentação'],['gate','Comporta'],['speed','Velocidade (km/h)'],['height','Altura (cm)'],['wind','Vento (km/h)'],['windDir','Direção do vento'],['condition','Condição do adubo'],['batch','Lote comercial']];const present=parameters.filter(([key])=>String(o[key]??'').trim()).length;conditions.append(v9El('p','muted',present+' de '+parameters.length+' parâmetros informados · dados registrados, não confirmações mecânicas.'));for(const [key,label] of parameters){const value=String(o[key]??'').trim();const row=v9El('p','',''+label+': '+(value||'Não informado'));row.dataset.parameter=key;conditions.append(row);}conditions.append(v9El('p','muted','Confirme as condições na máquina e no manual antes de alterar uma variável. Registre o ajuste e repita o teste.'));body.append(conditions);
+  const sources=v9El('details','spreader-references');sources.append(v9El('summary','','Referências técnicas'));for(const [label,url] of [['University of Georgia · Circular 798','https://fieldreport.caes.uga.edu/publications/C798/calibration-of-dry-broadcast-fertilizer-applicators/'],['Engenharia Agrícola · granulometria e regulagens (2026)','https://www.scielo.br/j/eagri/a/QzrrsztRBWQRsty8rLXKRyt/?lang=en'],['New Leader · L4000 G4, manual e solução de problemas','https://www.manualslib.com/manual/2623876/New-Leader-L4000-G4.html'],['Stara · Regulagem de distribuidores','https://www.stara.com.br/noticias/dicas-e-conteudos/como-regular-um-distribuidor-agricola-corretamente'],['Ciência Rural · Perfil transversal e regulagem','https://www.scielo.br/j/cr/a/pxcK5RtGGRPpgbGjwJQy6CN/?lang=pt']]){const link=v9El('a','',label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';sources.append(link);}body.append(sources);
  };
  detail.addEventListener('toggle',paint);paint();return detail;
 }
@@ -3498,7 +3459,20 @@ const navFoot=el('div','workspace-nav-foot');nav.append(navFoot);
 const brand=document.querySelector('header .brandmeta');brand.classList.add('workspace-header-context');brand.replaceChildren(el('strong','','Aferição'),el('span','','Qualidade operacional'));
 const labels={home:'Início',test:'Aferição',dashboard:'Análise',history:'Histórico',manage:'Gestão',fleet:'Equipamentos',plan:'Planejamento',method:'Metodologia',overlap:'Simulação'};
 function syncShell(){for(const b of nav.querySelectorAll('button[data-tab]')){const selected=b.classList.contains('active');if(selected&&b.getAttribute('aria-current')!=='page')b.setAttribute('aria-current','page');else if(!selected&&b.hasAttribute('aria-current'))b.removeAttribute('aria-current');}const network=(navigator.onLine?'Conectado':'Offline')+' · Registros neste aparelho',label=labels[active]||'Aferição',title=brand.querySelector('strong');if(navFoot.textContent!==network)navFoot.textContent=network;if(title.textContent!==label)title.textContent=label;const sub=brand.querySelector('span'),caption=navigator.onLine?'Dados neste aparelho':'Offline · dados locais';if(sub.textContent!==caption)sub.textContent=caption;}
-const priorTab=tab;tab=function(x){priorTab(x);syncShell();};
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let shellMotion=[];
+function stopShellMotion(){for(const animation of shellMotion)animation.cancel();shellMotion=[];}
+motionPreference.addEventListener?.('change',stopShellMotion);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopShellMotion();});
+function animateShell(){
+ stopShellMotion();if(motionPreference.matches||document.hidden)return;
+ const icon=nav.querySelector('button[data-tab].active .campo-nav-icon'),head=$(active+'Page')?.querySelector('.workspace-page-title')||brand;
+ for(const [node,role] of [[icon,'icon'],[head,'title']]){
+  if(!node||!node.getClientRects().length||typeof node.animate!=='function')continue;
+  const motion=node.animate(role==='icon'?[{transform:'translateY(2px)'},{transform:'translateY(0)'}]:[{opacity:.76,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'});
+  motion.id='schmidt-shell-'+role;shellMotion.push(motion);
+ }
+}
+const priorTab=tab;tab=function(x){const previous=active;priorTab(x);syncShell();if(previous!==active)animateShell();};
 window.addEventListener('online',syncShell);window.addEventListener('offline',syncShell);syncShell();
 function pageTitle(head,title,description){if(!head)return;head.classList.add('workspace-page-title');const titleNode=head.querySelector('h2');if(titleNode){titleNode.textContent=title;const copy=el('div','workspace-title-copy');titleNode.before(copy);copy.append(titleNode,el('p','',description));}}
 const dashPage=$('dashboardPage'),dashPanel=v9DashPanels[0];
@@ -3530,7 +3504,7 @@ const analysisNav=dashPage.querySelector('.ia-analysis-views');if(analysisNav){
  const summaryButton=v9Button('Visão geral',()=>chooseDashboardArea('overview'),'workspace-action'),investigateButton=v9Button('Investigar resultados',()=>chooseDashboardArea('investigation'),'workspace-action');
  summaryButton.setAttribute('aria-controls','motorDashboard');investigateButton.setAttribute('aria-controls',analysisNav.id);
  dashSwitch.append(summaryButton,investigateButton);const analysisHeader=el('section','workspace-analysis-header');analysisHeader.id='workspaceAnalysisHeader';const head=dashPanel.querySelector('.workspace-page-title');if(head){head.before(analysisHeader);analysisHeader.append(head,dashSwitch);}else overview.before(dashSwitch);
- function chooseDashboardArea(mode,refresh=true){const previous=dashPage.dataset.workspaceDashboard;dashPage.dataset.workspaceDashboard=mode;if(previous!==mode)fitFilters();summaryButton.setAttribute('aria-pressed',String(mode==='overview'));investigateButton.setAttribute('aria-pressed',String(mode==='investigation'));if(refresh){if(mode==='overview')renderDashboard();else iaShowAnalysis();}}
+ function chooseDashboardArea(mode,refresh=true){const previous=dashPage.dataset.workspaceDashboard;if(previous!==mode){dashPage.dataset.workspaceDashboard=mode;fitFilters();}for(const [button,value] of [[summaryButton,mode==='overview'],[investigateButton,mode==='investigation']])if(button.getAttribute('aria-pressed')!==String(value))button.setAttribute('aria-pressed',String(value));if(refresh){if(mode==='overview')renderDashboard();else iaShowAnalysis();}}
  chooseDashboardArea('overview',false);
  // Um atalho vindo do resultado deve abrir a investigação mesmo se o painel estava na visão geral.
  v12ToolLink.addEventListener('click',()=>chooseDashboardArea('investigation'));
@@ -3658,7 +3632,7 @@ fieldChart.id=fieldChart.id||'workspaceDistribution';
 graphJump.setAttribute('aria-controls',fieldChart.id);evidenceJump.setAttribute('aria-controls','studioEvidence');retestJump.setAttribute('aria-controls',v10CompareGraph.id);
 jumpBar.append(graphJump,evidenceJump,retestJump);$('studioResultScope').after(jumpBar);
 $('studioResultWorkspace').after(v10CompareGraph);v10CompareGraph.classList.add('workspace-retest-station');
-function paintResultAnalysis(){resultAnalysisPanel.dataset.workspaceAnalysis=resultAnalysisMode;for(const [mode,button] of [['distribution',graphJump],['evidence',evidenceJump],['retest',retestJump]]){if(analysisMedia.matches)button.setAttribute('aria-pressed',String(mode===resultAnalysisMode));else button.removeAttribute('aria-pressed');}}
+function paintResultAnalysis(){if(resultAnalysisPanel.dataset.workspaceAnalysis!==resultAnalysisMode)resultAnalysisPanel.dataset.workspaceAnalysis=resultAnalysisMode;for(const [mode,button] of [['distribution',graphJump],['evidence',evidenceJump],['retest',retestJump]]){const value=String(mode===resultAnalysisMode);if(analysisMedia.matches){if(button.getAttribute('aria-pressed')!==value)button.setAttribute('aria-pressed',value);}else if(button.hasAttribute('aria-pressed'))button.removeAttribute('aria-pressed');}}
 function chooseResultAnalysis(mode,focus=false){
  if(mode==='retest'&&v10CompareGraph.hidden)mode='distribution';resultAnalysisMode=mode;paintResultAnalysis();
  if(!focus)return;
@@ -3756,7 +3730,7 @@ analysisMedia.addEventListener?.('change',()=>{paintResultAnalysis();if(active==
  const decisionSummary=el('section','workspace-decision-summary');decisionSummary.id='workspaceDecisionSummary';decisionSummary.setAttribute('aria-label','Decisão da aferição');
  const decisionContext=resultAnalysisPanel.querySelector('.campo-result-context');(decisionContext||fieldOutcome).before(decisionSummary);decisionSummary.append(...[decisionContext,fieldOutcome,$('studioResultScope'),quickAction].filter(Boolean));
  function syncQuickAction(){const source=$('motorInsight')?.querySelector(':scope > p');let value=source?.textContent?.trim()||'';const repeated=(fieldOutcome.textContent||'').trim()+' · ';if(value.startsWith(repeated))value=value.slice(repeated.length);
-  quickAction.hidden=active!=='test'||step!==3||!value;
+  const hide=active!=='test'||step!==3||!value;if(quickAction.hidden!==hide)quickAction.hidden=hide;
   if(quickAction.textContent!==value)quickAction.textContent=value;
  }
  const beforeQuickResult=fieldRenderResult;fieldRenderResult=function(){beforeQuickResult();syncQuickAction();};
@@ -3782,7 +3756,7 @@ analysisMedia.addEventListener?.('change',()=>{paintResultAnalysis();if(active==
  const extremeNav=el('div','workspace-profile-extremes');extremeNav.id='workspaceProfileExtremes';extremeNav.hidden=true;extremeNav.setAttribute('role','group');extremeNav.setAttribute('aria-label','Extremos da dose medida');
  const extremeControls=['Menor dose','Maior dose'].map((label,k)=>{const button=v9Button('',()=>{const index=Number(button.dataset.index),target=plotMapGrid.querySelector('button[data-index="'+index+'"]');if(target&&!target.disabled)target.click();},'workspace-action');button.id=k?'workspaceMaxDose':'workspaceMinDose';const value=el('strong');button.append(el('span','',label),value);extremeNav.append(button);return {button,label,value};});
  function syncExtremesSelected(index){for(const {button} of extremeControls){const next=String(!extremeNav.hidden&&button.dataset.index===String(index));if(button.getAttribute('aria-pressed')!==next)button.setAttribute('aria-pressed',next);}}
- function syncProfileExtremes(r){const ranked=measuredRank(r.rows),first=ranked[0],last=ranked.at(-1);extremeNav.hidden=plotInspect121.hidden||!first||!last||first.rate===last.rate;const rows=[first,last];for(const [i,{button,label,value}] of extremeControls.entries()){const z=rows[i];button.disabled=extremeNav.hidden;button.dataset.index=z?String(z.i):'';const name=z?'B'+(z.i+1)+' · '+fmt(z.rate)+' kg/ha':'—';if(value.textContent!==name)value.textContent=name;button.setAttribute('aria-label',label+': '+name);}delete plotQuality.dataset.extremeLayout;for(const node of plotQuality.querySelectorAll('[data-extreme-summary]'))node.removeAttribute('data-extreme-summary');if(!extremeNav.hidden){const facts=[...plotQuality.querySelectorAll(':scope > .plot-fact')],duplicate=facts.find(node=>node.querySelector('small')?.textContent==='Menor / maior');if(duplicate)duplicate.dataset.extremeSummary='';plotQuality.dataset.extremeLayout=String(facts.length-(duplicate?1:0));if(extremeNav.parentElement!==plotQuality)plotQuality.append(extremeNav);}syncExtremesSelected(plot121.index);}
+ function syncProfileExtremes(r){const ranked=measuredRank(r.rows),first=ranked[0],last=ranked.at(-1);const hide=plotInspect121.hidden||!first||!last||first.rate===last.rate;if(extremeNav.hidden!==hide)extremeNav.hidden=hide;const rows=[first,last];for(const [i,{button,label,value}] of extremeControls.entries()){const z=rows[i];const index=z?String(z.i):'';if(button.disabled!==extremeNav.hidden)button.disabled=extremeNav.hidden;if(button.dataset.index!==index)button.dataset.index=index;const name=z?'B'+(z.i+1)+' · '+fmt(z.rate)+' kg/ha':'—',aria=label+': '+name;if(value.textContent!==name)value.textContent=name;if(button.getAttribute('aria-label')!==aria)button.setAttribute('aria-label',aria);}const facts=[...plotQuality.querySelectorAll(':scope > .plot-fact')],duplicate=extremeNav.hidden?null:facts.find(node=>node.querySelector('small')?.textContent==='Menor / maior');for(const node of facts){const hide=node===duplicate;if(node.hasAttribute('data-extreme-summary')!==hide)node.toggleAttribute('data-extreme-summary',hide);}if(extremeNav.hidden){if(plotQuality.hasAttribute('data-extreme-layout'))plotQuality.removeAttribute('data-extreme-layout');}else{const layout=String(facts.length-(duplicate?1:0));if(plotQuality.dataset.extremeLayout!==layout)plotQuality.dataset.extremeLayout=layout;if(extremeNav.parentElement!==plotQuality)plotQuality.append(extremeNav);}syncExtremesSelected(plot121.index);}
  document.addEventListener('schmidt:tray-selected',event=>syncExtremesSelected(event.detail));
  const drawBeforeExtremes=drawProfile7;drawProfile7=function(r){const focus=document.activeElement,restore=extremeNav.contains(focus);drawBeforeExtremes(r);syncProfileExtremes(r);if(restore&&!extremeNav.hidden&&!focus.disabled)focus.focus({preventScroll:true});};
 
